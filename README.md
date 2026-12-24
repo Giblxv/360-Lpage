@@ -12,7 +12,7 @@ A página não carrega nada de outros sites: letras, 3D e vídeos vêm do própr
 
 ## Antes de divulgar
 
-- Preencher no rodapé o nome ou a razão social, o CNPJ ou CPF e a cidade (procure `PREENCHER` no `index.html`).
+- Rodapé com o responsável (Gabriel Araújo Da Silva, São Paulo, SP). Falta publicar os termos de uso e a política de reembolso, que estão em rascunho.
 - O número do WhatsApp está na constante `WHATS` e nos links já prontos no HTML (`5511953336229`). Se mudar o número, troque nos dois lugares, no `media/spinner360.vcf` e gere de novo o `media/qr-whatsapp.svg`.
 - O endereço usado na busca e no compartilhamento é `https://giblxv.github.io/360-Lpage/`. Se publicar em outro endereço, troque em `index.html` (canonical e og), `sitemap.xml` e `robots.txt`.
 
