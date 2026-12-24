@@ -192,20 +192,38 @@ dialog#visor button{min-height:44px;padding:0 18px;border-radius:999px;border:1.
 .funcs,.req,.faq{content-visibility:auto;contain-intrinsic-size:auto 900px}
 /* funções */
 .funcs{padding:clamp(56px,8vw,104px) 0}
+.sub{color:var(--soft)}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
-.grade div{position:relative;padding:22px;border-radius:18px;background:rgba(26,14,41,.72);border:1px solid var(--line);overflow:hidden}
-.grade div::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--arco);background-size:300% 100%;opacity:.85}
-.grade h3{font-size:19px;color:var(--ink)}
-.grade p{color:var(--soft);font-size:16px;margin:0}
-@media(max-width:900px){.grade{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.grade{grid-template-columns:1fr}}
+.grupo{--cor:var(--ciano,#2EE6D6);border-radius:20px;padding:22px;background:rgba(26,14,41,.72);border:1px solid var(--line);border-top:3px solid var(--cor)}
+.grupo.durante{--cor:#FF4FD8}.grupo.depois{--cor:var(--lime)}
+.grupo .gt{margin:0 0 6px;font-size:14px;letter-spacing:.02em;color:var(--cor)}
+.grupo ul{list-style:none;margin:0;padding:0}
+.grupo li{display:grid;grid-template-columns:28px 1fr;column-gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.grupo li:first-child{border-top:0}
+.grupo h4{margin:0 0 4px;font:700 18px/1.25 "Inter Tight",sans-serif;color:var(--ink)}
+.grupo p{grid-column:2;margin:0;color:var(--soft);font-size:15.5px}
+.grupo p a{color:var(--ink);text-decoration-color:var(--cor);text-underline-offset:3px;white-space:nowrap}
+.ic{width:26px;height:26px;fill:none;stroke:var(--cor,var(--lime));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;grid-row:span 2;margin-top:1px}
+.confere{margin:0;padding:0;border:0;min-width:0}
+.confere legend{padding:0;margin-bottom:10px;font:600 17px/1.35 Inter,sans-serif;color:var(--ink)}
+.confere .item{position:relative;display:grid;grid-template-columns:26px 26px 1fr;gap:12px;align-items:start;padding:14px 4px;border-top:1px solid var(--line);cursor:pointer}
+.confere input{position:absolute;opacity:0;width:26px;height:26px;margin:0;left:4px;top:14px;cursor:pointer}
+.confere .caixa{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;transition:background var(--t-rapido),border-color var(--t-rapido)}
+.confere input:checked+.caixa{background:var(--lime);border-color:var(--lime)}
+.confere input:checked+.caixa::after{content:"";width:6px;height:11px;border:solid #1A2300;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.confere input:focus-visible+.caixa{outline:3px solid var(--lime);outline-offset:3px}
+.confere .ic{--cor:var(--soft)}
+.confere input:checked~.ic{--cor:var(--lime)}
+.confere .tx strong{display:block;font:600 18px/1.3 "Inter Tight",sans-serif;color:var(--ink)}
+.confere .tx span{color:var(--soft);font-size:15.5px}
+.placar{margin:14px 0;font-weight:600;color:var(--soft)}
+.confere.completa .placar{color:var(--lime)}
+@media(max-width:1000px){.grade{grid-template-columns:1fr}.grupo ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));column-gap:24px}.grupo li:nth-child(2){border-top:0}}
+@media(max-width:560px){.grupo li:nth-child(2){border-top:1px solid var(--line)}}
 
 /* precisa ter */
 .req{padding:clamp(56px,7vw,96px) 0;background:linear-gradient(180deg,transparent,rgba(20,10,32,.85) 18%,rgba(20,10,32,.85) 82%,transparent)}
 .req .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px}
-.req dl{margin:0}
-.req dt{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:19px;padding-top:16px;border-top:1px solid var(--line);color:var(--lime)}
-.req dd{margin:4px 0 16px;color:var(--soft)}
 .junto{margin:0 0 18px;padding-left:1.1em;color:var(--soft);font-size:15.5px}
 .junto li{margin-bottom:.3em}
 .junto li::marker{color:var(--lime)}
@@ -278,7 +296,7 @@ h2.surge.dentro::after{transform:scaleX(1)}
 .js-intro.pronto .w{opacity:1;transform:none}
 
 @media(prefers-contrast:more){:root{--soft:#E6DCF0;--line:#6B4A8C}.cartao{border-width:2px}}
-@media(forced-colors:active){.btn,.cartao,.grade div,.hud,.selo{border:2px solid CanvasText}.risco,.progresso,.anel{display:none}}
+@media(forced-colors:active){.btn,.cartao,.grupo,.confere .caixa,.hud,.selo{border:2px solid CanvasText}.risco,.progresso,.anel{display:none}}
 @keyframes corre{to{background-position:200% 0}}
 @keyframes desliza{to{transform:translateX(-50%)}}
 @keyframes gira{to{rotate:360deg}}
@@ -358,7 +376,7 @@ h2.surge.dentro::after{transform:scaleX(1)}
       <p>Cinco passos. Você faz o primeiro e o segundo. O resto o programa faz enquanto o próximo convidado já sobe na plataforma.</p>
     </div>
     <ol class="passos" id="passos">
-      <li class="passo surge">
+      <li class="passo surge" id="passo-1">
         <span class="n" aria-hidden="true">1</span>
         <div class="txt">
           <h3>Configure o evento</h3>
@@ -367,7 +385,7 @@ h2.surge.dentro::after{transform:scaleX(1)}
         </div>
         <div class="cartao"><span class="tag"><i></i> Passo 1: Painel do operador</span><figure><video src="media/config.mp4" data-dur="0:08" poster="media/config.webp" width="960" height="540" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none"></video><figcaption class="leg">Tela do painel passando pelas abas Evento, Câmera, Edição 360, Visual e Extras.</figcaption></figure></div>
       </li>
-      <li class="passo surge">
+      <li class="passo surge" id="passo-2">
         <span class="n" aria-hidden="true">2</span>
         <div class="txt">
           <h3>Aperte Gravar giro 360</h3>
@@ -376,7 +394,7 @@ h2.surge.dentro::after{transform:scaleX(1)}
         </div>
         <div class="cartao"><span class="tag"><i></i> Passo 2: Gravando</span><figure><video src="media/gravar.mp4" data-dur="0:09" poster="media/gravar.webp" width="960" height="540" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none"></video><figcaption class="leg">Painel durante um giro: o octógono mostra REC e o status passa por gravação, download e edição.</figcaption></figure></div>
       </li>
-      <li class="passo surge">
+      <li class="passo surge" id="passo-3">
         <span class="n" aria-hidden="true">3</span>
         <div class="txt">
           <h3>O vídeo sai editado</h3>
@@ -385,7 +403,7 @@ h2.surge.dentro::after{transform:scaleX(1)}
         </div>
         <div class="cartao alto"><span class="tag"><i></i> Passo 3: Resultado</span><figure><video src="media/edicao.mp4" data-dur="0:09" poster="media/edicao.webp" width="540" height="960" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none"></video><figcaption class="leg">Vídeo vertical editado pelo programa: a câmera gira em volta de uma convidada que acena e dança, com câmera lenta, boomerang e o texto Evento 360 VIP.</figcaption></figure></div>
       </li>
-      <li class="passo surge">
+      <li class="passo surge" id="passo-4">
         <span class="n" aria-hidden="true">4</span>
         <div class="txt">
           <h3>A TV chama o convidado</h3>
@@ -394,7 +412,7 @@ h2.surge.dentro::after{transform:scaleX(1)}
         </div>
         <div class="cartao"><span class="tag"><i></i> Passo 4: Tela da TV</span><figure><video src="media/tv.mp4" data-dur="0:15" poster="media/tv.webp" width="960" height="540" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none"></video><figcaption class="leg">Tela da TV com o aviso de vídeo quase pronto e depois o vídeo com os QR codes de Wi-Fi, Seu vídeo e Galeria.</figcaption></figure></div>
       </li>
-      <li class="passo surge">
+      <li class="passo surge" id="passo-5">
         <span class="n" aria-hidden="true">5</span>
         <div class="txt">
           <h3>O convidado leva no celular</h3>
@@ -416,8 +434,24 @@ h2.surge.dentro::after{transform:scaleX(1)}
 <section class="funcs" id="funcoes" aria-labelledby="t4">
   <div class="wrap">
     <h2 id="t4" class="surge">Feito para quem opera a cabine a noite toda.</h2>
-    <p class="surge" style="color:var(--soft)">O que o Spinner360 cuida por você durante o evento.</p>
-    <div class="grade" id="grade"></div>
+    <p class="surge sub">O que o Spinner360 cuida por você antes, durante e depois do evento.</p>
+    <div class="grade" id="grade">
+      <div class="grupo antes surge"><h3 class="gt">Antes do evento</h3><ul>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg><h4>Painel em português</h4><p>Perguntas, menus e tutorial em português, com 8 etapas dentro do programa e em PDF. <a href="#passo-1">Ver no passo 1</a></p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5v.5"/></svg><h4>Senha do Wi-Fi conferida</h4><p>Ao salvar, o programa avisa se a senha da rede não vai conectar os convidados. <a href="#passo-4">Ver o QR do Wi-Fi no passo 4</a></p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18v12H3zM15 13a3 3 0 1 0-6 0 3 3 0 0 0 6 0zM6 4h4v3"/></svg><h4>GoPro sob controle</h4><p>O painel mostra se a câmera está conectada, a bateria e o espaço do cartão.</p></li>
+      </ul></div>
+      <div class="grupo durante surge" style="--atraso:90ms"><h3 class="gt">Durante o evento</h3><ul>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10M18 16l2 2 3-4"/></svg><h4>Nada se perde</h4><p>Os giros gravados ficam numa fila salva. Se o programa fechar, a edição continua quando você abrir de novo.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17v.5"/></svg><h4>Avisos de espaço</h4><p>O painel avisa quando o disco do notebook ou o cartão da GoPro está acabando, e trava a gravação antes de faltar.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg><h4>Controle pelo celular</h4><p>Grave e acompanhe a fila pelo seu celular, numa página protegida por PIN. <a href="#passo-2">Ver no passo 2</a></p></li>
+      </ul></div>
+      <div class="grupo depois surge" style="--atraso:180ms"><h3 class="gt">Depois do evento</h3><ul>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h6l2 2h8v10H4zM12 12v5M9.5 14.5 12 17l2.5-2.5"/></svg><h4>Feche o evento num clique</h4><p>"Exportar evento" copia vídeos e fotos para uma pasta ou pen drive, já separados por tipo.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h4l2-2h6l2 2h4v12H3zM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><h4>Fotos de outra cabine</h4><p>Uma pasta monitorada leva para a mesma galeria as fotos de outro sistema do evento.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg><h4>Aviso de versão nova</h4><p>Quando sai uma atualização, o programa avisa e mostra o que mudou.</p></li>
+      </ul></div>
+    </div>
   </div>
 </section>
 
@@ -425,7 +459,7 @@ h2.surge.dentro::after{transform:scaleX(1)}
   <div class="wrap">
     <div class="surge">
       <h2 id="t5">O que você precisa ter na sua cabine 360.</h2>
-      <p style="color:var(--soft)">O programa trabalha com o equipamento que você já usa na cabine.</p>
+      <p class="sub">O programa trabalha com o equipamento que você já usa na cabine.</p>
       <div class="demo">
         <h3>Teste antes de comprar</h3>
         <p>A versão de demonstração funciona por 3 dias, com a marca "DEMO" nos vídeos.</p>
@@ -433,13 +467,17 @@ h2.surge.dentro::after{transform:scaleX(1)}
         <a class="btn wa js-wa" data-msg="demo" href="https://wa.me/5511953336229?text=Ol%C3%A1%21%20Quero%20testar%20a%20vers%C3%A3o%20de%20demonstra%C3%A7%C3%A3o%20do%20Spinner360%20Studio%20Pro." target="_blank" rel="noopener noreferrer">Pedir a demo</a>
       </div>
     </div>
-    <dl class="surge">
-      <dt>Notebook ou PC com Windows</dt><dd>Windows de 64 bits. O instalador já traz tudo o que o programa usa para editar os vídeos.</dd>
-      <dt>Câmera GoPro</dt><dd>O programa foi feito e testado com a GoPro HERO7 Black, ligada ao notebook pelo Wi-Fi da câmera. <a class="js-wa" data-msg="camera" href="https://wa.me/5511953336229?text=Ol%C3%A1%21%20Uso%20outra%20c%C3%A2mera%20na%20minha%20cabine%20360.%20Ela%20funciona%20com%20o%20Spinner360%20Studio%20Pro%3F" target="_blank" rel="noopener noreferrer">Pergunte antes</a> se você usa outro modelo.</dd>
-      <dt>Plataforma giratória</dt><dd>A sua plataforma, com o braço e o motor que ela já tem. O programa não precisa controlar o motor.</dd>
-      <dt>TV ou monitor</dt><dd>Para o andamento de cada giro, o vídeo pronto e os QR codes.</dd>
-      <dt>Wi-Fi para os convidados</dt><dd>Uma rede no local do evento, por onde os celulares abrem a galeria.</dd>
-    </dl>
+    <fieldset class="confere surge">
+      <legend>Confira a sua cabine: marque o que você já tem.</legend>
+      <label class="item"><input type="checkbox" value="Notebook ou PC com Windows"><span class="caixa" aria-hidden="true"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18v11H3zM1 19h22"/></svg><span class="tx"><strong>Notebook ou PC com Windows</strong><span>Windows de 64 bits. O instalador já traz tudo o que o programa usa para editar os vídeos.</span></span></label>
+      <label class="item"><input type="checkbox" value="Câmera GoPro"><span class="caixa" aria-hidden="true"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18v12H3zM15 13a3 3 0 1 0-6 0 3 3 0 0 0 6 0zM6 4h4v3"/></svg><span class="tx"><strong>Câmera GoPro</strong><span>O programa foi feito e testado com a GoPro HERO7 Black, ligada ao notebook pelo Wi-Fi da câmera. <a class="js-wa" data-msg="camera" href="https://wa.me/5511953336229?text=Ol%C3%A1%21%20Uso%20outra%20c%C3%A2mera%20na%20minha%20cabine%20360.%20Ela%20funciona%20com%20o%20Spinner360%20Studio%20Pro%3F" target="_blank" rel="noopener noreferrer">Pergunte antes</a> se você usa outro modelo.</span></span></label>
+      <label class="item"><input type="checkbox" value="Plataforma giratória"><span class="caixa" aria-hidden="true"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 15c0 2 4 4 9 4s9-2 9-4-4-4-9-4-9 2-9 4zM12 11V4M12 4h6v3"/></svg><span class="tx"><strong>Plataforma giratória</strong><span>A sua plataforma, com o braço e o motor que ela já tem. O programa não precisa controlar o motor.</span></span></label>
+      <label class="item"><input type="checkbox" value="TV ou monitor"><span class="caixa" aria-hidden="true"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h18v12H3zM8 20h8"/></svg><span class="tx"><strong>TV ou monitor</strong><span>Para o andamento de cada giro, o vídeo pronto e os QR codes.</span></span></label>
+      <label class="item"><input type="checkbox" value="Wi-Fi para os convidados"><span class="caixa" aria-hidden="true"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5v.5"/></svg><span class="tx"><strong>Wi-Fi para os convidados</strong><span>Uma rede no local do evento, por onde os celulares abrem a galeria.</span></span></label>
+      <p class="placar" id="placar" role="status" aria-live="polite">0 de 5 marcados.</p>
+      <a class="btn wa js-wa" data-msg="cabine" id="wa-cabine" href="https://wa.me/5511953336229?text=" target="_blank" rel="noopener noreferrer">Mandar minha lista no WhatsApp</a>
+    </fieldset>
+
   </div>
 </section>
 
@@ -510,6 +548,7 @@ const MSG = {
   demo:'Olá! Quero testar a versão de demonstração do Spinner360 Studio Pro.',
   fim:'Olá! Tenho dúvidas sobre o Spinner360 Studio Pro.',
   preco:'Olá! Qual é o valor do Spinner360 Studio Pro?',
+  cabine:'Olá! Conferi minha cabine na página do Spinner360 Studio Pro.',
   camera:'Olá! Uso outra câmera na minha cabine 360. Ela funciona com o Spinner360 Studio Pro?',
   flutuante:'Olá! Vi a página do Spinner360 Studio Pro.'
 };
@@ -554,18 +593,20 @@ const parado = () => raizEl.classList.contains('parado');
 /* ===== textos repetidos ===== */
 const DESTAQUES = ['Câmera lenta automática','Boomerang','QR code na TV','Galeria no celular','Controle pelo celular com PIN','Fila que não perde giro','Avisos de disco e cartão','Exportar evento','Moldura e texto animado','Painel em português'];
 document.getElementById('trilho').innerHTML = [...DESTAQUES, ...DESTAQUES].map((t, i) => `<span${i >= DESTAQUES.length ? ' aria-hidden="true"' : ''}>${t}</span>`).join('');
-const FUNCS = [
-  ['Nada se perde','Os giros gravados ficam numa fila salva. Se o programa fechar, a edição continua quando você abrir de novo.'],
-  ['Avisos de espaço','O painel avisa quando o disco do notebook ou o cartão da GoPro está acabando, e trava a gravação antes de faltar.'],
-  ['Controle pelo celular','Grave e acompanhe a fila pelo seu celular, numa página protegida por PIN.'],
-  ['Feche o evento num clique','"Exportar evento" copia vídeos e fotos para uma pasta ou pen drive, já separados por tipo.'],
-  ['Fotos de outra cabine','Uma pasta monitorada leva para a mesma galeria as fotos de outro sistema do evento.'],
-  ['Painel em português','Perguntas, menus e tutorial em português, com 8 etapas dentro do programa e em PDF.'],
-  ['GoPro sob controle','O painel mostra se a câmera está conectada, a bateria e o espaço do cartão.'],
-  ['Senha do Wi-Fi conferida','Ao salvar, o programa avisa se a senha da rede não vai conectar os convidados.'],
-  ['Aviso de versão nova','Quando sai uma atualização, o programa avisa e mostra o que mudou.']
-];
-document.getElementById('grade').innerHTML = FUNCS.map(([t, d], i) => `<div class="surge" style="--atraso:${(i % 3) * 90}ms"><h3>${t}</h3><p>${d}</p></div>`).join('');
+/* ===== lista da cabine: conta o que o visitante já tem e monta a mensagem ===== */
+{
+  const caixas = [...document.querySelectorAll('.confere input')], placar = document.getElementById('placar'), bt = document.getElementById('wa-cabine'), fs = document.querySelector('.confere');
+  const atual = () => {
+    const tem = caixas.filter(c => c.checked).map(c => c.value), falta = caixas.filter(c => !c.checked).map(c => c.value);
+    placar.textContent = tem.length === caixas.length ? 'Sua cabine tem tudo o que o programa precisa.' : `${tem.length} de ${caixas.length} marcados.`;
+    fs.classList.toggle('completa', tem.length === caixas.length);
+    let msg = 'Olá! Conferi minha cabine na página do Spinner360 Studio Pro.';
+    if (tem.length) msg += ' Já tenho: ' + tem.join(', ') + '.';
+    if (falta.length && tem.length) msg += ' Ainda não tenho: ' + falta.join(', ') + '.';
+    bt.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg);
+  };
+  caixas.forEach(c => c.addEventListener('change', atual)); atual();
+}
 
 /* ===== topo encolhe e abertura recua ao rolar ===== */
 {
