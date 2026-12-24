@@ -240,7 +240,14 @@ summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 36px 14px 0;l
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:26px;color:var(--lime);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--soft)}
+details p{color:var(--soft);max-width:65ch}
+:root{interpolate-size:allow-keywords}
+.faq details::details-content{block-size:0;overflow:clip;transition:block-size var(--t-medio) var(--curva),content-visibility var(--t-medio) allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+summary:focus-visible{outline:3px solid var(--lime);outline-offset:4px;border-radius:8px}
+details:target summary{color:var(--lime)}
+.naoachou{margin-top:26px;color:var(--soft)}
+.naoachou a{color:var(--ink);text-decoration-color:var(--lime);text-underline-offset:3px}
 
 /* fechamento */
 .fim{min-height:620px;display:grid;align-items:center;padding:clamp(64px,9vw,120px) 0;text-align:center;overflow:hidden;isolation:isolate}
@@ -249,7 +256,19 @@ details p{color:var(--soft)}
 .fim p{margin:0 auto 28px;color:var(--soft);max-width:52ch}
 .anel{position:absolute;left:50%;top:50%;width:min(560px,96vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(from 0deg,#FF2BD6,#8B5CFF,#2EE6D6,#B9F23A,#FFD43B,#FF2BD6);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 64%,transparent 65%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 64%,transparent 65%);opacity:.5;animation:gira 24s linear infinite;z-index:-1}
 footer{border-top:1px solid var(--line);background:rgba(13,6,20,.92);color:var(--soft);padding:36px 0 100px;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 40px}
+footer{position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--arco);background-size:200% 100%;opacity:.7}
+footer address{font-style:normal;line-height:1.6}
+.marca-r{display:flex;align-items:center;gap:10px;color:var(--ink);font:700 18px/1.2 "Inter Tight",sans-serif;margin-bottom:6px}
+.marca-r img{border-radius:8px}
+.mapa{display:flex;flex-direction:column;gap:2px}
+.mapa a,.subir{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.mapa a:hover,.subir:hover{color:var(--lime)}
+footer .data{font-size:13px;opacity:.85}
+footer .base{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px}
+.subir::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 0 0 2px;transform:rotate(45deg);margin:4px 10px 0 2px}
+@media(max-width:600px){footer .wrap{flex-direction:column}.mapa{flex-direction:row;flex-wrap:wrap;gap:0 18px}footer details{max-width:none}}
 footer details{border:0;max-width:560px}
 footer summary{font-size:15px;color:var(--ink);padding:0 26px 0 0;min-height:44px;display:flex;align-items:center}
 footer summary::after{top:6px}
@@ -484,15 +503,16 @@ h2.surge.dentro::after{transform:scaleX(1)}
 <section class="faq" id="duvidas" aria-labelledby="t6">
   <div class="wrap">
     <h2 id="t6" class="surge">Dúvidas comuns</h2>
-    <details open><summary>Quanto custa?</summary><p>O valor é passado pelo WhatsApp, junto com a forma de entrega do instalador. <a class="js-wa" data-msg="preco" href="https://wa.me/5511953336229?text=Ol%C3%A1%21%20Qual%20%C3%A9%20o%20valor%20do%20Spinner360%20Studio%20Pro%3F" target="_blank" rel="noopener noreferrer">Perguntar o valor</a></p></details>
-    <details><summary>Posso testar antes?</summary><p>Sim. A versão de demonstração funciona por 3 dias e coloca a marca "DEMO" nos vídeos. Depois, você instala a versão completa.</p></details>
-    <details><summary>O convidado precisa instalar algum aplicativo?</summary><p>Não. O vídeo abre no navegador do celular a partir do QR code da TV.</p></details>
-    <details><summary>Preciso saber editar vídeo?</summary><p>Não. Você escolhe as opções uma vez, antes do evento, e o programa edita cada giro do mesmo jeito.</p></details>
-    <details><summary>Funciona com a minha plataforma?</summary><p>Se ela tem um braço para prender a GoPro, sim. O programa não controla o motor: ele cuida da câmera, da edição e da entrega.</p></details>
-    <details><summary>Precisa de internet no evento?</summary><p>A gravação, a edição e a galeria rodam no notebook, pela rede do evento. A internet faz falta para o convidado postar o vídeo na hora e para o aviso de versão nova.</p></details>
-    <details><summary>E se o programa fechar no meio do evento?</summary><p>Os giros que já foram gravados ficam numa fila salva. Quando você abre o programa de novo, a edição continua de onde parou.</p></details>
-    <details><summary>Como recebo as atualizações?</summary><p>O programa avisa quando sai uma versão nova, com a lista do que mudou. O instalador novo é enviado a quem comprou.</p></details>
-    <details><summary>Apareceu um aviso azul do Windows na instalação. É normal?</summary><p>É o aviso do SmartScreen, que aparece porque o instalador ainda não tem assinatura digital. Clique em "Mais informações" e depois em "Executar assim mesmo".</p></details>
+    <details open id="duvida-quanto-custa"><summary>Quanto custa?</summary><p>O valor é passado pelo WhatsApp, junto com a forma de entrega do instalador. <a class="js-wa" data-msg="preco" href="https://wa.me/5511953336229?text=Ol%C3%A1%21%20Qual%20%C3%A9%20o%20valor%20do%20Spinner360%20Studio%20Pro%3F" target="_blank" rel="noopener noreferrer">Perguntar o valor</a></p></details>
+    <details id="duvida-posso-testar-antes"><summary>Posso testar antes?</summary><p>Sim. A versão de demonstração funciona por 3 dias e coloca a marca "DEMO" nos vídeos. Depois, você instala a versão completa.</p></details>
+    <details id="duvida-o-convidado-precisa-instalar-aplicativo"><summary>O convidado precisa instalar algum aplicativo?</summary><p>Não. O vídeo abre no navegador do celular a partir do QR code da TV.</p></details>
+    <details id="duvida-preciso-saber-editar-video"><summary>Preciso saber editar vídeo?</summary><p>Não. Você escolhe as opções uma vez, antes do evento, e o programa edita cada giro do mesmo jeito.</p></details>
+    <details id="duvida-funciona-com-a-minha-plataforma"><summary>Funciona com a minha plataforma?</summary><p>Se ela tem um braço para prender a GoPro, sim. O programa não controla o motor: ele cuida da câmera, da edição e da entrega.</p></details>
+    <details id="duvida-precisa-de-internet-no-evento"><summary>Precisa de internet no evento?</summary><p>A gravação, a edição e a galeria rodam no notebook, pela rede do evento. A internet faz falta para o convidado postar o vídeo na hora e para o aviso de versão nova.</p></details>
+    <details id="duvida-e-se-o-programa-fechar-no-meio-do-evento"><summary>E se o programa fechar no meio do evento?</summary><p>Os giros que já foram gravados ficam numa fila salva. Quando você abre o programa de novo, a edição continua de onde parou.</p></details>
+    <details id="duvida-como-recebo-as-atualizacoes"><summary>Como recebo as atualizações?</summary><p>O programa avisa quando sai uma versão nova, com a lista do que mudou. O instalador novo é enviado a quem comprou.</p></details>
+    <details id="duvida-aviso-azul-do-windows"><summary>Apareceu um aviso azul do Windows na instalação. É normal?</summary><p>É o aviso do SmartScreen, que aparece porque o instalador ainda não tem assinatura digital. Clique em "Mais informações" e depois em "Executar assim mesmo".</p></details>
+    <p class="naoachou surge">Não achou a sua dúvida? <a class="js-wa" data-msg="fim" href="https://wa.me/5511953336229?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20o%20Spinner360%20Studio%20Pro." target="_blank" rel="noopener noreferrer">Pergunte no WhatsApp</a>.</p>
   </div>
 </section>
 
@@ -518,16 +538,24 @@ h2.surge.dentro::after{transform:scaleX(1)}
 
 <footer>
   <div class="wrap">
-    <div>
-      <strong style="color:var(--ink)">Spinner360 Studio Pro</strong><br>
+    <address>
+      <strong class="marca-r"><img src="media/logo-68.webp" width="34" height="34" alt="" loading="lazy" decoding="async"> Spinner360 Studio Pro</strong>
       Programa para cabines de vídeo 360.<br>WhatsApp: <a class="js-wa" data-msg="topo" href="https://wa.me/5511953336229?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20do%20Spinner360%20Studio%20Pro%20e%20quero%20saber%20mais." target="_blank" rel="noopener noreferrer"><span id="numtxt">+55 11 95333-6229</span></a>
       <span class="contato"><button type="button" id="copiar">Copiar número</button><a href="media/spinner360.vcf" download>Salvar contato</a><span id="copiado" role="status"></span></span>
       <!-- PREENCHER antes de divulgar: razão social ou nome do responsável, CNPJ ou CPF, cidade. -->
-    </div>
+    </address>
+    <nav class="mapa" aria-label="Mapa da página">
+      <a href="#como-usar">Como usar</a><a href="#funcoes">Funções</a><a href="#precisa">O que precisa</a><a href="#duvidas">Dúvidas</a>
+    </nav>
     <details>
       <summary>Privacidade desta página</summary>
       <p>Esta página não usa cookies, não tem formulário e não carrega ferramentas de rastreamento ou de estatística. Ao tocar num botão de WhatsApp, o aplicativo do WhatsApp abre com uma mensagem pronta, que você pode mudar ou não enviar. O que você mandar na conversa é usado só para responder ao seu contato. Para pedir que suas mensagens sejam apagadas, peça na própria conversa.</p>
+      <p class="data">Texto atualizado em 24 de dezembro de 2026.</p>
     </details>
+    <div class="base">
+      <span>© 2026 Spinner360 Studio Pro. Página sobre a versão 2.9 do programa.</span>
+      <a href="#topo" class="subir">Voltar ao topo</a>
+    </div>
   </div>
 </footer>
 
@@ -593,6 +621,13 @@ const parado = () => raizEl.classList.contains('parado');
 /* ===== textos repetidos ===== */
 const DESTAQUES = ['Câmera lenta automática','Boomerang','QR code na TV','Galeria no celular','Controle pelo celular com PIN','Fila que não perde giro','Avisos de disco e cartão','Exportar evento','Moldura e texto animado','Painel em português'];
 document.getElementById('trilho').innerHTML = [...DESTAQUES, ...DESTAQUES].map((t, i) => `<span${i >= DESTAQUES.length ? ' aria-hidden="true"' : ''}>${t}</span>`).join('');
+/* ===== dúvidas: abrir pelo endereço e guardar no endereço ===== */
+{
+  const abre = () => { const h = decodeURIComponent(location.hash.slice(1)); const d = h && document.getElementById(h); if (d && d.tagName === 'DETAILS') { d.open = true; const foca = () => setTimeout(() => d.querySelector('summary').focus({preventScroll: true}), 120); document.readyState === 'complete' ? foca() : addEventListener('load', foca, {once: true}); } };
+  abre(); addEventListener('hashchange', abre);
+  document.querySelectorAll('#duvidas details[id]').forEach(d => d.addEventListener('toggle', () => { if (d.open) history.replaceState(null, '', '#' + d.id); }));
+}
+
 /* ===== lista da cabine: conta o que o visitante já tem e monta a mensagem ===== */
 {
   const caixas = [...document.querySelectorAll('.confere input')], placar = document.getElementById('placar'), bt = document.getElementById('wa-cabine'), fs = document.querySelector('.confere');
