@@ -9,8 +9,10 @@
 <meta name="theme-color" content="#0D0614">
 <link rel="icon" href="media/logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
 --bg:#0D0614;--bg2:#140A20;--panel:#1A0E29;--panel2:#22123A;--line:#3A2352;--ink:#F5EEFA;--soft:#CFC1DE;
@@ -58,7 +60,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .mark img{width:34px;height:34px}
 .mark small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:11px;color:var(--soft);letter-spacing:.04em;margin-top:-3px}
 header nav{display:flex;gap:24px;align-items:center}
-header nav a.l{text-decoration:none;font-weight:500;color:var(--soft);font-size:16px}
+header nav a.l{text-decoration:none;font-weight:400;color:var(--soft);font-size:16px}
 header nav a.l:hover{color:var(--ink)}
 header .btn{min-height:44px;padding:8px 18px;font-size:15.5px}
 @media(max-width:860px){header nav a.l{display:none}}
@@ -89,7 +91,7 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15.5px}
 
 /* faixa que corre */
 .faixa{border-block:1px solid var(--line);background:rgba(20,10,32,.7);overflow:hidden;padding:16px 0}
-.trilho{display:flex;gap:44px;width:max-content;animation:desliza 38s linear infinite}
+.trilho{display:flex;gap:44px;width:max-content;will-change:transform;animation:desliza 38s linear infinite}
 .faixa:hover .trilho,.faixa:focus-within .trilho{animation-play-state:paused}
 .trilho span{display:inline-flex;align-items:center;gap:12px;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:19px;white-space:nowrap;color:var(--ink)}
 .trilho span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--arco);background-size:400% 100%;transform:rotate(22.5deg)}
@@ -116,6 +118,7 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15.5px}
 .nota{color:var(--soft);font-size:14.5px;margin-top:30px}
 @media(max-width:860px){.passo{grid-template-columns:44px minmax(0,1fr);align-items:start}.passo .n{width:44px;height:44px;font-size:18px}.passos::before,.passos::after{left:21px}.passo .cartao{grid-column:2}}
 
+.funcs,.req,.faq{content-visibility:auto;contain-intrinsic-size:auto 900px}
 /* funções */
 .funcs{padding:clamp(56px,8vw,104px) 0}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
@@ -186,7 +189,7 @@ footer p{font-size:14px}
 <header>
   <div class="wrap">
     <a class="mark" href="#topo" aria-label="Spinner360 Studio Pro, voltar ao início">
-      <img src="media/logo.webp" alt="" width="34" height="34">
+      <img src="media/logo-68.webp" alt="" width="34" height="34" fetchpriority="high" decoding="async">
       <span>Spinner360<small>Studio Pro</small></span>
     </a>
     <nav aria-label="Seções">
@@ -254,7 +257,7 @@ footer p{font-size:14px}
           <p>No painel do operador, escreva o nome do evento e a rede Wi-Fi dos convidados.</p>
           <ul><li>Na aba Câmera: resolução, quadros por segundo e lente da GoPro.</li><li>Em Edição 360 e Visual: câmera lenta, boomerang, moldura e texto.</li></ul>
         </div>
-        <div class="cartao"><span class="tag"><i></i> Painel do operador</span><figure><video src="media/config.mp4" poster="media/config.jpg" muted loop playsinline preload="none"></video><figcaption class="sr">Tela do painel passando pelas abas Evento, Câmera, Edição 360, Visual e Extras.</figcaption></figure></div>
+        <div class="cartao"><span class="tag"><i></i> Painel do operador</span><figure><video src="media/config.mp4" poster="media/config.webp" width="960" height="540" muted loop playsinline preload="none"></video><figcaption class="sr">Tela do painel passando pelas abas Evento, Câmera, Edição 360, Visual e Extras.</figcaption></figure></div>
       </li>
       <li class="passo surge">
         <span class="n" aria-hidden="true">2</span>
@@ -263,7 +266,7 @@ footer p{font-size:14px}
           <p>Pelo botão, pela tecla Espaço ou pelo controle remoto. O painel mostra cada etapa: espera, gravação, download da GoPro e edição.</p>
           <ul><li>Também dá para gravar pelo seu celular, numa página com PIN.</li></ul>
         </div>
-        <div class="cartao"><span class="tag"><i></i> Gravando</span><figure><video src="media/gravar.mp4" poster="media/gravar.jpg" muted loop playsinline preload="none"></video><figcaption class="sr">Painel durante um giro: o octógono mostra REC e o status passa por gravação, download e edição.</figcaption></figure></div>
+        <div class="cartao"><span class="tag"><i></i> Gravando</span><figure><video src="media/gravar.mp4" poster="media/gravar.webp" width="960" height="540" muted loop playsinline preload="none"></video><figcaption class="sr">Painel durante um giro: o octógono mostra REC e o status passa por gravação, download e edição.</figcaption></figure></div>
       </li>
       <li class="passo surge">
         <span class="n" aria-hidden="true">3</span>
@@ -272,7 +275,7 @@ footer p{font-size:14px}
           <p>Em pé, no formato dos Stories e Reels, com entrada lenta, meio rápido, saída lenta e boomerang. O nome do evento entra animado.</p>
           <ul><li>Você pode trocar a moldura, o texto, o filtro de cor e a música.</li></ul>
         </div>
-        <div class="cartao alto"><span class="tag"><i></i> Resultado</span><figure><video src="media/edicao.mp4" poster="media/edicao.jpg" muted loop playsinline preload="none"></video><figcaption class="sr">Vídeo vertical editado pelo programa: a câmera gira em volta de uma convidada que acena e dança, com câmera lenta, boomerang e o texto Evento 360 VIP.</figcaption></figure></div>
+        <div class="cartao alto"><span class="tag"><i></i> Resultado</span><figure><video src="media/edicao.mp4" poster="media/edicao.webp" width="540" height="960" muted loop playsinline preload="none"></video><figcaption class="sr">Vídeo vertical editado pelo programa: a câmera gira em volta de uma convidada que acena e dança, com câmera lenta, boomerang e o texto Evento 360 VIP.</figcaption></figure></div>
       </li>
       <li class="passo surge">
         <span class="n" aria-hidden="true">4</span>
@@ -281,7 +284,7 @@ footer p{font-size:14px}
           <p>Enquanto edita, a TV avisa que o vídeo está quase pronto. Depois, mostra o vídeo e três QR codes: Wi-Fi, Seu vídeo e Galeria.</p>
           <ul><li>O QR da rede deixa o convidado entrar no Wi-Fi sem digitar a senha.</li></ul>
         </div>
-        <div class="cartao"><span class="tag"><i></i> Tela da TV</span><figure><video src="media/tv.mp4" poster="media/tv.jpg" muted loop playsinline preload="none"></video><figcaption class="sr">Tela da TV com o aviso de vídeo quase pronto e depois o vídeo com os QR codes de Wi-Fi, Seu vídeo e Galeria.</figcaption></figure></div>
+        <div class="cartao"><span class="tag"><i></i> Tela da TV</span><figure><video src="media/tv.mp4" poster="media/tv.webp" width="960" height="540" muted loop playsinline preload="none"></video><figcaption class="sr">Tela da TV com o aviso de vídeo quase pronto e depois o vídeo com os QR codes de Wi-Fi, Seu vídeo e Galeria.</figcaption></figure></div>
       </li>
       <li class="passo surge">
         <span class="n" aria-hidden="true">5</span>
@@ -290,7 +293,7 @@ footer p{font-size:14px}
           <p>O vídeo abre no navegador, sem aplicativo, com os botões Compartilhar e Baixar. A galeria reúne todos os giros da festa.</p>
           <ul><li>A galeria roda no próprio notebook, pela rede do evento.</li></ul>
         </div>
-        <div class="cartao alto"><span class="tag"><i></i> Celular</span><figure><video src="media/celular.mp4" poster="media/celular.jpg" muted loop playsinline preload="none"></video><figcaption class="sr">Galeria do evento num celular: a lista de giros e depois a página de um vídeo com Compartilhar e Baixar vídeo.</figcaption></figure></div>
+        <div class="cartao alto"><span class="tag"><i></i> Celular</span><figure><video src="media/celular.mp4" poster="media/celular.webp" width="390" height="780" muted loop playsinline preload="none"></video><figcaption class="sr">Galeria do evento num celular: a lista de giros e depois a página de um vídeo com Compartilhar e Baixar vídeo.</figcaption></figure></div>
       </li>
     </ol>
     <p class="nota surge">Telas gravadas do Spinner360 Studio Pro 2.9. A pessoa e a festa dos vídeos são uma cena 3D de exemplo, editada pelo próprio programa.</p>
@@ -440,6 +443,8 @@ document.getElementById('grade').innerHTML = FUNCS.map(([t, d]) => `<div class="
       if (e.isIntersecting && !parado()) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
     }), {threshold:.35});
     vids.forEach(v => vo.observe(v));
+    const pre = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.preload = 'metadata'; pre.unobserve(e.target); } }), {rootMargin: '400px 0px'});
+    vids.forEach(v => pre.observe(v));
   } else vids.forEach(v => { v.controls = true; });
   if (!calmo && matchMedia('(hover:hover)').matches) for (const c of document.querySelectorAll('.cartao')) {
     c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg'); c.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 6 + 'deg'); });
@@ -481,13 +486,15 @@ document.getElementById('grade').innerHTML = FUNCS.map(([t, d]) => `<div class="
   const cv = document.getElementById('fundo'), cx = cv.getContext('2d');
   const cores = [[255,43,214],[139,92,255],[46,230,214],[185,242,78],[255,212,59]];
   let W, H, dpr, rodando = true;
-  const tam = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; };
+  const leve = innerWidth < 700;
+  const tam = () => { dpr = leve ? 1 : Math.min(devicePixelRatio || 1, 1.5); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; };
   tam(); addEventListener('resize', tam);
   const pinta = t => {
     cx.clearRect(0, 0, W, H);
     const ox = W * .72, oy = H * .35, max = Math.hypot(W, H);
-    for (let i = 0; i < 14; i++) {
-      const fase = (t * .00004 + i / 14) % 1, c = cores[i % 5];
+    const N = leve ? 8 : 14;
+    for (let i = 0; i < N; i++) {
+      const fase = (t * .00004 + i / N) % 1, c = cores[i % 5];
       cx.beginPath(); cx.arc(ox, oy, fase * max * .75, 0, Math.PI * 2);
       cx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${Math.sin(fase * Math.PI) * .22})`;
       cx.lineWidth = (1.2 + fase * 2.5) * dpr; cx.stroke();
@@ -514,10 +521,10 @@ function cena3d() {
   if (!window.THREE) { stage.classList.add('semwebgl'); return; }
   const T = THREE, canvas = document.getElementById('cena');
   let renderer;
-  try { renderer = new T.WebGLRenderer({canvas, antialias:true, alpha:true}); }
+  try { renderer = new T.WebGLRenderer({canvas, antialias:innerWidth >= 700, alpha:true, powerPreference:'high-performance'}); }
   catch (err) { stage.classList.add('semwebgl'); return; }
   const pequeno = innerWidth < 700;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, pequeno ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, pequeno ? 1.25 : 1.75));
   if (!pequeno) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; }
   const scene = new T.Scene();
   const cam = new T.PerspectiveCamera(34, 1, .1, 100);
@@ -525,7 +532,7 @@ function cena3d() {
   cam.position.set(0, CAM.y, CAM.z); cam.lookAt(0, 1.45, 0);
 
   scene.add(new T.HemisphereLight(0xffd6f5, 0x220833, .85));
-  const key = new T.DirectionalLight(0xffffff, .9); key.position.set(3, 9, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, {left:-3, right:3, top:3.5, bottom:-3, near:1, far:20}); key.shadow.bias = -.0015; scene.add(key);
+  const key = new T.DirectionalLight(0xffffff, .9); key.position.set(3, 9, 5); key.castShadow = true; key.shadow.mapSize.set(innerWidth < 1100 ? 512 : 1024, innerWidth < 1100 ? 512 : 1024); Object.assign(key.shadow.camera, {left:-3, right:3, top:3.5, bottom:-3, near:1, far:20}); key.shadow.bias = -.0015; scene.add(key);
   const contra = new T.DirectionalLight(0x2ee6d6, .7); contra.position.set(-3, 3, -5); scene.add(contra);
   const pinkL = new T.PointLight(0xff2bd6, 1.8, 14); pinkL.position.set(-4, 2.5, 2); scene.add(pinkL);
   const cyanL = new T.PointLight(0x2ee6d6, 1.4, 14); cyanL.position.set(4, 2, -1); scene.add(cyanL);
@@ -610,11 +617,12 @@ function cena3d() {
     new ResizeObserver(() => { tamanho(); renderer.render(scene, cam); }).observe(stage);
     return;
   }
-  let visivel = true, ultimo = performance.now(), seg = 0;
+  let visivel = true, ultimo = performance.now(), seg = 0, quadro = 0;
   new IntersectionObserver(es => { visivel = es[0].isIntersecting; }, {threshold:.05}).observe(stage);
   const loop = agora => {
     const dt = Math.min(.05, Math.max(0, (agora - ultimo) / 1000)); ultimo = agora;
-    if (visivel && !document.hidden && !parado()) { seg += dt; desenha(seg, dt); }
+    quadro++;
+    if (visivel && !document.hidden && !parado()) { seg += dt; if (!pequeno || quadro % 2 === 0) desenha(seg, dt); }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
