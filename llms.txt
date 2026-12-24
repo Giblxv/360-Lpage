@@ -1,0 +1,21 @@
+# Spinner360 Studio Pro
+
+> Programa para Windows que comanda a GoPro de uma plataforma de vídeo 360 (cabine giratória de eventos), edita cada giro e entrega o vídeo no celular do convidado pelo QR code mostrado na TV.
+
+## O que o programa faz
+
+- Grava o giro pela GoPro (testado com a GoPro HERO7 Black, ligada pelo Wi-Fi da câmera), pelo botão do painel, pela tecla Espaço, por controle remoto ou por uma página no celular protegida por PIN.
+- Edita cada giro em pé, no formato dos Stories e Reels: entrada lenta, meio rápido, saída lenta, boomerang e o nome do evento animado. Moldura, texto, filtro de cor e música podem ser trocados.
+- Mostra na TV o andamento, o vídeo pronto e três QR codes: Wi-Fi do evento, o vídeo do convidado e a galeria.
+- O convidado abre o vídeo no navegador, sem aplicativo e sem cadastro, com os botões Compartilhar e Baixar. A galeria roda no próprio notebook, pela rede do evento.
+- Fila salva: se o programa fechar, a edição continua de onde parou. Avisa quando o disco ou o cartão da GoPro estão acabando. Exporta o evento para uma pasta ou pen drive. Junta fotos de outra cabine na mesma galeria. Painel e tutorial em português.
+
+## Requisitos
+
+Notebook ou PC com Windows de 64 bits, câmera GoPro, plataforma giratória (o programa não controla o motor), TV ou monitor e uma rede Wi-Fi no local do evento.
+
+## Compra e teste
+
+Há uma versão de demonstração de 3 dias, com a marca "DEMO" nos vídeos. O valor e a compra são tratados pelo WhatsApp: https://wa.me/5511953336229
+
+Página: https://giblxv.github.io/360-Lpage/
