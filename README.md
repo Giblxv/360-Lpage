@@ -1,8 +1,25 @@
 # Spinner360 Studio Pro: landing page
 
-Página de vendas do Spinner360 Studio Pro, com cena 3D (three.js), animação e botões de WhatsApp.
+Página de vendas do Spinner360 Studio Pro, com cena 3D (three.js), fundo animado, vídeos das telas do programa e botões de WhatsApp.
 
-- A página está em `index.html` (HTML, CSS e JavaScript sem etapa de build). Os vídeos e o logo ficam em `media/`.
-- Os vídeos dos cartões foram gravados das telas do Spinner360 2.9; a pessoa e a festa são uma cena 3D de exemplo, editada pelo próprio programa.
-- O número do WhatsApp fica na constante `WHATS`, no início do script.
-- Faltam no rodapé: nome ou razão social, CNPJ ou CPF e cidade (há um comentário `PREENCHER` no lugar).
+## Arquivos
+
+- `index.html`: a página inteira (HTML, CSS e JavaScript, sem etapa de build).
+- `media/`: vídeos e capas dos cartões, logo, ícones, imagem de compartilhamento, QR code do WhatsApp, contato (`spinner360.vcf`), a convidada 3D (`boneco.js`), o three.js r128 e as letras Inter e Inter Tight (`fontes/`), com as licenças.
+- `404.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`.
+
+A página não carrega nada de outros sites: letras, 3D e vídeos vêm do próprio endereço.
+
+## Antes de divulgar
+
+- Preencher no rodapé o nome ou a razão social, o CNPJ ou CPF e a cidade (procure `PREENCHER` no `index.html`).
+- O número do WhatsApp está na constante `WHATS` e nos links já prontos no HTML (`5511953336229`). Se mudar o número, troque nos dois lugares, no `media/spinner360.vcf` e gere de novo o `media/qr-whatsapp.svg`.
+- O endereço usado na busca e no compartilhamento é `https://giblxv.github.io/360-Lpage/`. Se publicar em outro endereço, troque em `index.html` (canonical e og), `sitemap.xml` e `robots.txt`.
+
+## Publicar no GitHub Pages
+
+Settings > Pages > Deploy from a branch > `main` / raiz. O arquivo `.nojekyll` já está no repositório.
+
+## Testes
+
+A página passou por 15 rodadas de 15 melhorias. Cada rodada foi testada 5 vezes seguidas, num Chromium automático, sem nenhuma falha no fim de cada rodada: erros no console, HTML válido, acessibilidade (axe), celular de 320 a 1440 px, vídeos, cena 3D, WhatsApp, QR code, funcionamento sem JavaScript, rede lenta, privacidade (nenhum pedido a outros sites) e o resto. O histórico de cada rodada está nos commits "Rodada N de 15".

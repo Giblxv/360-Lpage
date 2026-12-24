@@ -1,14 +1,24 @@
 {
   "name": "Spinner360 Studio Pro",
   "short_name": "Spinner360",
-  "description": "Programa para Windows que grava, edita e entrega vídeos de plataforma 360.",
+  "description": "Programa para Windows que comanda a GoPro, edita cada giro da plataforma 360 e entrega o vídeo no celular do convidado pelo QR code da TV.",
   "lang": "pt-BR",
   "start_url": "./",
   "display": "browser",
   "background_color": "#0D0614",
   "theme_color": "#0D0614",
   "icons": [
-    {"src": "media/icone-180.png", "sizes": "180x180", "type": "image/png"},
-    {"src": "media/icone-512.png", "sizes": "512x512", "type": "image/png"}
+    {
+      "src": "media/icone-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "media/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
