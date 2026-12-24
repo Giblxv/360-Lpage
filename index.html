@@ -26,7 +26,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="media/icone-180.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Spinner360 Studio Pro", "operatingSystem": "Windows (64 bits)", "applicationCategory": "MultimediaApplication", "description": "Programa para Windows que comanda a GoPro, edita cada giro da plataforma 360 com câmera lenta e boomerang e entrega o vídeo no celular do convidado pelo QR code da TV.", "inLanguage": "pt-BR", "image": "https://giblxv.github.io/360-Lpage/media/compartilhar.jpg", "url": "https://giblxv.github.io/360-Lpage/"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "O valor é passado pelo WhatsApp, junto com a forma de entrega do instalador."}}, {"@type": "Question", "name": "Posso testar antes?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A versão de demonstração funciona por 3 dias e coloca a marca \"DEMO\" nos vídeos. Depois, você instala a versão completa."}}, {"@type": "Question", "name": "O convidado precisa instalar algum aplicativo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O vídeo abre no navegador do celular a partir do QR code da TV."}}, {"@type": "Question", "name": "E se o programa fechar no meio do evento?", "acceptedAnswer": {"@type": "Answer", "text": "Os giros que já foram gravados ficam numa fila salva. Quando você abre o programa de novo, a edição continua de onde parou."}}, {"@type": "Question", "name": "Como recebo as atualizações?", "acceptedAnswer": {"@type": "Answer", "text": "O programa avisa quando sai uma versão nova, com a lista do que mudou. O instalador novo é enviado a quem comprou."}}, {"@type": "Question", "name": "Apareceu um aviso azul do Windows na instalação. É normal?", "acceptedAnswer": {"@type": "Answer", "text": "É o aviso do SmartScreen, que aparece porque o instalador ainda não tem assinatura digital. Clique em \"Mais informações\" e depois em \"Executar assim mesmo\"."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "O valor é passado pelo WhatsApp, junto com a forma de entrega do instalador."}}, {"@type": "Question", "name": "Posso testar antes?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A versão de demonstração funciona por 3 dias e coloca a marca \"DEMO\" nos vídeos. Depois, você instala a versão completa."}}, {"@type": "Question", "name": "O convidado precisa instalar algum aplicativo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O vídeo abre no navegador do celular a partir do QR code da TV."}}, {"@type": "Question", "name": "Preciso saber editar vídeo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Você escolhe as opções uma vez, antes do evento, e o programa edita cada giro do mesmo jeito."}}, {"@type": "Question", "name": "Funciona com a minha plataforma?", "acceptedAnswer": {"@type": "Answer", "text": "Se ela tem um braço para prender a GoPro, sim. O programa não controla o motor: ele cuida da câmera, da edição e da entrega."}}, {"@type": "Question", "name": "Precisa de internet no evento?", "acceptedAnswer": {"@type": "Answer", "text": "A gravação, a edição e a galeria rodam no notebook, pela rede do evento. A internet faz falta para o convidado postar o vídeo na hora e para o aviso de versão nova."}}, {"@type": "Question", "name": "E se o programa fechar no meio do evento?", "acceptedAnswer": {"@type": "Answer", "text": "Os giros que já foram gravados ficam numa fila salva. Quando você abre o programa de novo, a edição continua de onde parou."}}, {"@type": "Question", "name": "Como recebo as atualizações?", "acceptedAnswer": {"@type": "Answer", "text": "O programa avisa quando sai uma versão nova, com a lista do que mudou. O instalador novo é enviado a quem comprou."}}, {"@type": "Question", "name": "Apareceu um aviso azul do Windows na instalação. É normal?", "acceptedAnswer": {"@type": "Answer", "text": "É o aviso do SmartScreen, que aparece porque o instalador ainda não tem assinatura digital. Clique em \"Mais informações\" e depois em \"Executar assim mesmo\"."}}]}</script>
 <meta name="theme-color" content="#0D0614">
 <link rel="icon" href="media/icone-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="media/logo.webp" type="image/webp">
@@ -46,6 +46,8 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0 0 .45em;font-weight:800;letter-spacing:-.012em}
 h1{font-size:clamp(36px,5.6vw,64px)}
+h1,h2,h3,summary{text-wrap:balance}
+p,dd,li,figcaption{text-wrap:pretty}
 h2{font-size:clamp(28px,3.8vw,46px)}
 h3{font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
 p{margin:0 0 1em;max-width:62ch}
@@ -101,7 +103,9 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15.5px}
 .risco{display:block;height:6px;width:min(320px,70%);border-radius:6px;background:var(--arco);background-size:200% 100%;margin:4px 0 26px;animation:corre 6s linear infinite}
 .hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft)}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
-.hero small{display:block;margin-top:18px;color:var(--soft);font-size:15px}
+.pq{color:var(--lime);font-weight:600;font-size:16px;margin:0 0 12px;max-width:52ch}
+.hero small{display:block;margin-top:18px;color:var(--soft);font-size:15px;max-width:46ch}
+.hero small a{color:var(--ink);text-decoration-color:var(--lime);text-underline-offset:3px}
 .stage{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;justify-self:center}
 .stage::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(139,92,255,.35),transparent 65%);filter:blur(10px)}
 #cena{position:relative;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s}
@@ -151,6 +155,16 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15.5px}
 .cartao .tag{position:absolute;left:18px;top:-15px;z-index:1;border:1px solid var(--line);padding:4px 10px;border-radius:999px;background:rgba(13,6,20,.8);font-size:13px;font-weight:600;color:var(--ink);display:flex;gap:6px;align-items:center}
 .cartao .tag i{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block}
 .nota{color:var(--soft);font-size:14.5px;margin-top:30px}
+.compara{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(40px,6vw,72px)}
+.compara>div{border-radius:20px;padding:24px 26px;background:var(--panel);border:1px solid var(--line)}
+.compara .com{background:radial-gradient(circle at 100% 0,rgba(198,242,78,.16),transparent 60%),var(--panel2);border-color:rgba(198,242,78,.45)}
+.compara h3{margin:0 0 12px;font-size:20px}
+.compara ul{margin:0;padding-left:1.1em;color:var(--soft)}
+.compara li{margin-bottom:.4em}
+.compara .com li::marker{color:var(--lime)}
+.meio{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:20px 26px;border-radius:20px;border:1px dashed rgba(198,242,78,.5)}
+.meio p{margin:0;font:700 clamp(19px,2.2vw,24px)/1.25 "Inter Tight",sans-serif}
+@media(max-width:700px){.compara{grid-template-columns:1fr}}
 .leg{font-size:13.5px;line-height:1.45;color:var(--soft);padding:10px 6px 2px}
 .cartao video{opacity:.0;transition:opacity .5s}
 .cartao video.carregado,.cartao video[poster]{opacity:1}
@@ -190,6 +204,9 @@ dialog#visor button{min-height:44px;padding:0 18px;border-radius:999px;border:1.
 .req dl{margin:0}
 .req dt{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:19px;padding-top:16px;border-top:1px solid var(--line);color:var(--lime)}
 .req dd{margin:4px 0 16px;color:var(--soft)}
+.junto{margin:0 0 18px;padding-left:1.1em;color:var(--soft);font-size:15.5px}
+.junto li{margin-bottom:.3em}
+.junto li::marker{color:var(--lime)}
 .demo{margin-top:10px;border-radius:22px;padding:26px;background:radial-gradient(circle at 0 0,rgba(198,242,78,.2),transparent 60%),var(--panel2);border:1px solid var(--line)}
 .demo h3{font-weight:800;font-size:23px}
 .demo p{color:var(--soft);margin-bottom:18px}
@@ -209,7 +226,7 @@ details p{color:var(--soft)}
 .fim{min-height:620px;display:grid;align-items:center;padding:clamp(64px,9vw,120px) 0;text-align:center;overflow:hidden;isolation:isolate}
 .fim .wrap{position:relative}
 .fim h2{font-size:clamp(30px,4.6vw,56px);max-width:18ch;margin-inline:auto}
-.fim p{margin:0 auto 28px;color:var(--soft)}
+.fim p{margin:0 auto 28px;color:var(--soft);max-width:52ch}
 .anel{position:absolute;left:50%;top:50%;width:min(560px,96vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(from 0deg,#FF2BD6,#8B5CFF,#2EE6D6,#B9F23A,#FFD43B,#FF2BD6);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 64%,transparent 65%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 64%,transparent 65%);opacity:.5;animation:gira 24s linear infinite;z-index:-1}
 footer{border-top:1px solid var(--line);background:rgba(13,6,20,.92);color:var(--soft);padding:36px 0 100px;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
@@ -271,6 +288,7 @@ footer p{font-size:14px}
       <span class="selo"><b>Windows</b> Para cabines de vídeo 360</span>
       <h1 id="t1" class="js-intro">Sua plataforma 360 grava, edita e entrega o vídeo sozinha.</h1>
       <span class="risco" aria-hidden="true"></span>
+      <p class="pq">Para quem aluga cabine 360 em aniversários, casamentos, formaturas e eventos de empresa.</p>
       <p class="lead">O Spinner360 Studio Pro comanda a GoPro, edita cada giro com câmera lenta, boomerang e o nome do evento, e mostra o QR code na TV para o convidado pegar o vídeo no celular.</p>
       <div class="ctas">
         <a class="btn wa js-wa" data-msg="hero" href="#" target="_blank" rel="noopener">
@@ -279,7 +297,7 @@ footer p{font-size:14px}
         </a>
         <a class="btn sec" href="#como-usar">Ver como usa</a>
       </div>
-      <small>Tem versão de teste por 3 dias. Peça pelo WhatsApp.</small>
+      <small>A conversa abre no seu WhatsApp, sem cadastro. Quer testar antes? <a class="js-wa" data-msg="demo" href="#" target="_blank" rel="noopener">Peça a demo de 3 dias</a>.</small>
     </div>
     <div class="stage" id="stage">
       <canvas id="cena" role="img" aria-label="Animação 3D: uma convidada de óculos de festa dançando em cima de uma plataforma giratória octogonal com luz neon, e um braço que gira em volta dela levando uma câmera, devagar no começo, rápido no meio e devagar no fim."></canvas>
@@ -350,11 +368,16 @@ footer p{font-size:14px}
         <div class="txt">
           <h3>O convidado leva no celular</h3>
           <p>O vídeo abre no navegador, sem aplicativo, com os botões Compartilhar e Baixar. A galeria reúne todos os giros da festa.</p>
-          <ul><li>A galeria roda no próprio notebook, pela rede do evento.</li></ul>
+          <ul><li>A galeria roda no próprio notebook, pela rede do evento.</li><li>O convidado não faz cadastro nem login.</li></ul>
         </div>
         <div class="cartao alto"><span class="tag"><i></i> Passo 5: Celular</span><figure><video src="media/celular.mp4" data-dur="0:15" poster="media/celular.webp" width="390" height="780" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none"></video><figcaption class="leg">Galeria do evento num celular: a lista de giros e depois a página de um vídeo com Compartilhar e Baixar vídeo.</figcaption></figure></div>
       </li>
     </ol>
+    <div class="compara surge">
+      <div><h3>Sem o programa</h3><ul><li>Tirar o vídeo da GoPro a cada giro.</li><li>Editar câmera lenta e texto à mão.</li><li>Mandar o vídeo para cada convidado.</li><li>A fila cresce enquanto você edita.</li></ul></div>
+      <div class="com"><h3>Com o Spinner360</h3><ul><li>O programa baixa o vídeo da GoPro.</li><li>Cada giro sai editado do mesmo jeito.</li><li>O convidado pega o vídeo pelo QR code.</li><li>Você cuida só da plataforma e da fila.</li></ul></div>
+    </div>
+    <div class="meio surge"><p>Quer ver rodando na sua cabine?</p><a class="btn wa js-wa" data-msg="demo" href="#" target="_blank" rel="noopener">Pedir a demo de 3 dias</a></div>
     <p class="nota surge">Telas gravadas do Spinner360 Studio Pro 2.9. A pessoa e a festa dos vídeos são uma cena 3D de exemplo, editada pelo próprio programa.</p>
   </div>
 </section>
@@ -375,12 +398,13 @@ footer p{font-size:14px}
       <div class="demo">
         <h3>Teste antes de comprar</h3>
         <p>A versão de demonstração funciona por 3 dias, com a marca "DEMO" nos vídeos.</p>
+        <ul class="junto"><li>Instalador com tudo o que o programa usa para editar.</li><li>Tutorial em 8 etapas dentro do programa e em PDF.</li><li>Aviso de versão nova com a lista do que mudou.</li></ul>
         <a class="btn wa js-wa" data-msg="demo" href="#" target="_blank" rel="noopener">Pedir a demo</a>
       </div>
     </div>
     <dl class="surge">
       <dt>Notebook ou PC com Windows</dt><dd>Windows de 64 bits. O instalador já traz tudo o que o programa usa para editar os vídeos.</dd>
-      <dt>Câmera GoPro</dt><dd>O programa foi feito e testado com a GoPro HERO7 Black, ligada ao notebook pelo Wi-Fi da câmera. Pergunte antes se você usa outro modelo.</dd>
+      <dt>Câmera GoPro</dt><dd>O programa foi feito e testado com a GoPro HERO7 Black, ligada ao notebook pelo Wi-Fi da câmera. <a class="js-wa" data-msg="camera" href="#" target="_blank" rel="noopener">Pergunte antes</a> se você usa outro modelo.</dd>
       <dt>Plataforma giratória</dt><dd>A sua plataforma, com o braço e o motor que ela já tem. O programa não precisa controlar o motor.</dd>
       <dt>TV ou monitor</dt><dd>Para o andamento de cada giro, o vídeo pronto e os QR codes.</dd>
       <dt>Wi-Fi para os convidados</dt><dd>Uma rede no local do evento, por onde os celulares abrem a galeria.</dd>
@@ -391,9 +415,12 @@ footer p{font-size:14px}
 <section class="faq" id="duvidas" aria-labelledby="t6">
   <div class="wrap">
     <h2 id="t6" class="surge">Dúvidas comuns</h2>
-    <details><summary>Quanto custa?</summary><p>O valor é passado pelo WhatsApp, junto com a forma de entrega do instalador.</p></details>
+    <details open><summary>Quanto custa?</summary><p>O valor é passado pelo WhatsApp, junto com a forma de entrega do instalador. <a class="js-wa" data-msg="preco" href="#" target="_blank" rel="noopener">Perguntar o valor</a></p></details>
     <details><summary>Posso testar antes?</summary><p>Sim. A versão de demonstração funciona por 3 dias e coloca a marca "DEMO" nos vídeos. Depois, você instala a versão completa.</p></details>
     <details><summary>O convidado precisa instalar algum aplicativo?</summary><p>Não. O vídeo abre no navegador do celular a partir do QR code da TV.</p></details>
+    <details><summary>Preciso saber editar vídeo?</summary><p>Não. Você escolhe as opções uma vez, antes do evento, e o programa edita cada giro do mesmo jeito.</p></details>
+    <details><summary>Funciona com a minha plataforma?</summary><p>Se ela tem um braço para prender a GoPro, sim. O programa não controla o motor: ele cuida da câmera, da edição e da entrega.</p></details>
+    <details><summary>Precisa de internet no evento?</summary><p>A gravação, a edição e a galeria rodam no notebook, pela rede do evento. A internet faz falta para o convidado postar o vídeo na hora e para o aviso de versão nova.</p></details>
     <details><summary>E se o programa fechar no meio do evento?</summary><p>Os giros que já foram gravados ficam numa fila salva. Quando você abre o programa de novo, a edição continua de onde parou.</p></details>
     <details><summary>Como recebo as atualizações?</summary><p>O programa avisa quando sai uma versão nova, com a lista do que mudou. O instalador novo é enviado a quem comprou.</p></details>
     <details><summary>Apareceu um aviso azul do Windows na instalação. É normal?</summary><p>É o aviso do SmartScreen, que aparece porque o instalador ainda não tem assinatura digital. Clique em "Mais informações" e depois em "Executar assim mesmo".</p></details>
@@ -404,7 +431,7 @@ footer p{font-size:14px}
   <div class="wrap">
     <div class="anel" aria-hidden="true"></div>
     <h2 id="t7" class="surge">Pronto para colocar sua plataforma para girar sozinha?</h2>
-    <p class="surge">Chame no WhatsApp e tire suas dúvidas sobre o Spinner360 Studio Pro.</p>
+    <p class="surge">Pergunte o valor, peça a demo de 3 dias ou confira se o seu equipamento serve. É só chamar no WhatsApp.</p>
     <a class="btn wa js-wa surge" data-msg="fim" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
   </div>
 </section>
@@ -445,6 +472,8 @@ const MSG = {
   hero:'Olá! Quero saber como comprar o Spinner360 Studio Pro.',
   demo:'Olá! Quero testar a versão de demonstração do Spinner360 Studio Pro.',
   fim:'Olá! Tenho dúvidas sobre o Spinner360 Studio Pro.',
+  preco:'Olá! Qual é o valor do Spinner360 Studio Pro?',
+  camera:'Olá! Uso outra câmera na minha cabine 360. Ela funciona com o Spinner360 Studio Pro?',
   flutuante:'Olá! Vi a página do Spinner360 Studio Pro.'
 };
 for (const a of document.querySelectorAll('.js-wa')) {
