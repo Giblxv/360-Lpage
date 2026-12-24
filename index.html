@@ -30,12 +30,19 @@
 <meta name="theme-color" content="#0D0614">
 <link rel="icon" href="media/icone-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="media/logo.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="media/fontes/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/fontes/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" as="script" href="media/three.min.js">
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(media/fontes/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(media/fontes/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(media/fontes/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(media/fontes/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:700;font-display:swap;src:url(media/fontes/inter-tight-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:800;font-display:swap;src:url(media/fontes/inter-tight-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Reserva";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22.5%;line-gap-override:0%}
 :root{color-scheme:dark;--t-rapido:.2s;--t-medio:.45s;--t-lento:.8s;--curva:cubic-bezier(.2,.7,.2,1);--curva-sai:cubic-bezier(.4,0,1,1);
 --bg:#0D0614;--bg2:#140A20;--panel:#1A0E29;--panel2:#22123A;--line:#3A2352;--ink:#F5EEFA;--soft:#CFC1DE;
 --lime:#C6F24E;--pink:#FF4FD8;--cyan:#2EE6D6;--violet:#8B5CFF;--yel:#FFD43B;--wa:#25D366;--waink:#062A14;
@@ -43,7 +50,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media(max-width:860px){html{scroll-padding-top:132px}}
-body{margin:0;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Inter,"Inter Reserva",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0 0 .45em;font-weight:800;letter-spacing:-.012em}
 h1{font-size:clamp(36px,5.6vw,64px)}
 h1,h2,h3,summary{text-wrap:balance}
@@ -293,7 +300,8 @@ footer p{font-size:0.875rem}
 @media(min-width:861px) and (pointer:fine){.qr{display:flex;align-items:center;gap:14px;width:fit-content;margin:30px auto 0;padding:10px 18px 10px 10px;border-radius:18px;border:1px solid var(--line);background:rgba(13,6,20,.55);text-align:left}.qr img{display:block;width:160px;height:160px;border-radius:10px;padding:4px;background:#fff;image-rendering:pixelated}.qr figcaption{font-size:0.90625rem;color:var(--soft);line-height:1.4;max-width:16ch}}
 .contato{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px}
 .contato button,.contato a{min-height:44px;display:inline-flex;align-items:center;font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:3px;cursor:pointer}
-#copiado{color:var(--lime)}
+#copiado,#limpo{color:var(--lime)}
+#limpar{font:inherit;color:var(--ink);background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:3px;cursor:pointer}
 @media print{.flut,.abrindo,.stage,canvas,.qr,header nav,#pausa{display:none!important}body{background:#fff;color:#000}a[href^="https://wa.me"]::after{content:" (WhatsApp +55 11 95333-6229)"}}
 .flut.oculto{opacity:0;transform:translateY(20px);pointer-events:none;visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s}
 @media(max-width:600px){.flut span{display:none}.flut{padding:12px;width:58px;height:58px;justify-content:center}}
@@ -549,11 +557,13 @@ h2.surge.dentro::after{transform:scaleX(1)}
       <!-- PREENCHER antes de divulgar: razão social ou nome do responsável, CNPJ ou CPF, cidade. -->
     </address>
     <nav class="mapa" aria-label="Mapa da página">
-      <a href="#como-usar">Como usar</a><a href="#funcoes">Funções</a><a href="#precisa">O que precisa</a><a href="#duvidas">Dúvidas</a>
+      <a href="#como-usar">Como usar</a><a href="#funcoes">Funções</a><a href="#precisa">O que precisa</a><a href="#duvidas">Dúvidas</a><a href="#privacidade">Privacidade</a>
     </nav>
-    <details>
+    <details id="privacidade">
       <summary>Privacidade desta página</summary>
-      <p>Esta página não usa cookies, não tem formulário e não carrega ferramentas de rastreamento ou de estatística. Ao tocar num botão de WhatsApp, o aplicativo do WhatsApp abre com uma mensagem pronta, que você pode mudar ou não enviar. O que você mandar na conversa é usado só para responder ao seu contato. Para pedir que suas mensagens sejam apagadas, peça na própria conversa.</p>
+      <p>Esta página não usa cookies, não tem formulário de cadastro e não carrega ferramentas de rastreamento, de estatística ou de outros sites. As letras, a cena 3D e os vídeos vêm deste mesmo endereço.</p>
+      <p>O seu navegador guarda só uma coisa: se você pausou as animações. A lista "Confira a sua cabine" não é guardada nem enviada; ela só vai para o WhatsApp se você tocar no botão e enviar a mensagem. <button type="button" id="limpar">Apagar o que este navegador guardou</button> <span id="limpo" role="status"></span></p>
+      <p>Ao tocar num botão de WhatsApp, o aplicativo abre com uma mensagem pronta, que você pode mudar ou não enviar. O que você mandar na conversa é usado só para responder ao seu contato. Pela própria conversa você pode pedir para ver, corrigir ou apagar as suas mensagens, como prevê a LGPD.</p>
       <p class="data">Texto atualizado em 24 de dezembro de 2026.</p>
     </details>
     <div class="base">
@@ -619,6 +629,7 @@ const parado = () => raizEl.classList.contains('parado');
     try { localStorage.setItem('s360-parado', v ? '1' : ''); } catch (e) {}
   };
   let salvo = false; try { salvo = localStorage.getItem('s360-parado') === '1'; } catch (e) {}
+  document.getElementById('limpar').addEventListener('click', () => { if (parado()) aplicar(false); try { localStorage.removeItem('s360-parado'); } catch (e) {} document.getElementById('limpo').textContent = 'Pronto, nada fica guardado.'; });
   if (salvo) aplicar(true);
   bt.addEventListener('click', () => aplicar(!parado()));
 }
@@ -630,7 +641,7 @@ document.getElementById('trilho').innerHTML = [...DESTAQUES, ...DESTAQUES].map((
 {
   const abre = () => { const h = decodeURIComponent(location.hash.slice(1)); const d = h && document.getElementById(h); if (d && d.tagName === 'DETAILS') { d.open = true; const foca = () => setTimeout(() => d.querySelector('summary').focus({preventScroll: true}), 120); document.readyState === 'complete' ? foca() : addEventListener('load', foca, {once: true}); } };
   abre(); addEventListener('hashchange', abre);
-  document.querySelectorAll('#duvidas details[id]').forEach(d => d.addEventListener('toggle', () => { if (d.open) history.replaceState(null, '', '#' + d.id); }));
+  document.querySelectorAll('#duvidas details[id]').forEach(d => d.querySelector('summary').addEventListener('click', () => setTimeout(() => { if (d.open) history.replaceState(null, '', '#' + d.id); }, 0)));
 }
 
 /* ===== lista da cabine: conta o que o visitante já tem e monta a mensagem ===== */
@@ -965,7 +976,7 @@ window.iniciarCena = cena3d;
 }
 </script>
 <script>window.__esperaTres = setTimeout(() => { if (!window.THREE) document.getElementById('stage').classList.add('semwebgl'); }, 9000);</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="document.getElementById('stage').classList.add('semwebgl')"></script>
+<script src="media/three.min.js" onerror="document.getElementById('stage').classList.add('semwebgl')"></script>
 <script src="media/boneco.js"></script>
 <script>clearTimeout(window.__esperaTres); if (!document.getElementById('stage').classList.contains('semwebgl')) window.iniciarCena && window.iniciarCena();</script>
 </body>
