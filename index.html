@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
---bg:#0D0614;--bg2:#140A20;--panel:#1A0E29;--panel2:#22123A;--line:#3A2352;--ink:#F5EEFA;--soft:#C3B3D4;
+--bg:#0D0614;--bg2:#140A20;--panel:#1A0E29;--panel2:#22123A;--line:#3A2352;--ink:#F5EEFA;--soft:#CFC1DE;
 --lime:#C6F24E;--pink:#FF4FD8;--cyan:#2EE6D6;--violet:#8B5CFF;--yel:#FFD43B;--wa:#25D366;--waink:#062A14;
 --arco:linear-gradient(90deg,#FF2BD6,#8B5CFF,#2EE6D6,#B9F23A,#FFD43B,#FF2BD6)}
 *{box-sizing:border-box;min-width:0}
@@ -29,6 +29,16 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 section{position:relative}
 
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.pular{position:fixed;left:12px;top:-60px;z-index:50;background:var(--lime);color:#1A2300;font-weight:700;padding:12px 18px;border-radius:12px;text-decoration:none}
+.pular:focus{top:12px}
+figure{margin:0}
+.pausa{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:rgba(26,14,41,.6);color:var(--ink);cursor:pointer}
+.pausa svg{width:18px;height:18px}
+.pausa[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
+.parado *,.parado *::before,.parado *::after{animation-play-state:paused!important}
+header nav a.l[aria-current=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px;text-underline-offset:6px}
 /* fundo animado */
 #fundo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
 .veu{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% -10%,rgba(139,92,255,.22),transparent 60%),radial-gradient(ellipse at 100% 100%,rgba(255,43,214,.14),transparent 55%)}
@@ -44,7 +54,7 @@ section{position:relative}
 /* topo */
 header{position:sticky;top:0;z-index:20;background:rgba(13,6,20,.72);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(58,35,82,.7)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:19px}
+.mark{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:19px}
 .mark img{width:34px;height:34px}
 .mark small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:11px;color:var(--soft);letter-spacing:.04em;margin-top:-3px}
 header nav{display:flex;gap:24px;align-items:center}
@@ -80,7 +90,7 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15.5px}
 /* faixa que corre */
 .faixa{border-block:1px solid var(--line);background:rgba(20,10,32,.7);overflow:hidden;padding:16px 0}
 .trilho{display:flex;gap:44px;width:max-content;animation:desliza 38s linear infinite}
-.faixa:hover .trilho{animation-play-state:paused}
+.faixa:hover .trilho,.faixa:focus-within .trilho{animation-play-state:paused}
 .trilho span{display:inline-flex;align-items:center;gap:12px;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:19px;white-space:nowrap;color:var(--ink)}
 .trilho span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--arco);background-size:400% 100%;transform:rotate(22.5deg)}
 
@@ -160,6 +170,8 @@ footer p{font-size:14px}
 .js-intro .w{opacity:0;transform:translateY(.5em) rotateX(40deg);transform-origin:50% 100%;display:inline-block;transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .js-intro.pronto .w{opacity:1;transform:none}
 
+@media(prefers-contrast:more){:root{--soft:#E6DCF0;--line:#6B4A8C}.cartao{border-width:2px}}
+@media(forced-colors:active){.btn,.cartao,.grade div,.hud,.selo{border:2px solid CanvasText}.risco,.progresso,.anel{display:none}}
 @keyframes corre{to{background-position:200% 0}}
 @keyframes desliza{to{transform:translateX(-50%)}}
 @keyframes gira{to{rotate:360deg}}
@@ -167,6 +179,7 @@ footer p{font-size:14px}
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <canvas id="fundo" aria-hidden="true"></canvas>
 <div class="veu" aria-hidden="true"></div>
 
@@ -181,6 +194,7 @@ footer p{font-size:14px}
       <a class="l" href="#funcoes">Funções</a>
       <a class="l" href="#precisa">O que precisa</a>
       <a class="l" href="#duvidas">Dúvidas</a>
+      <button class="pausa" id="pausa" type="button" aria-pressed="false" title="Pausar animações"><span class="sr">Pausar animações</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
       <a class="btn wa js-wa" data-msg="topo" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
     </nav>
   </div>
@@ -188,6 +202,7 @@ footer p{font-size:14px}
 </header>
 
 <main id="topo">
+<span id="conteudo" tabindex="-1"></span>
 <section class="hero" aria-labelledby="t1">
   <div class="wrap">
     <div>
@@ -197,7 +212,7 @@ footer p{font-size:14px}
       <p class="lead">O Spinner360 Studio Pro comanda a GoPro, edita cada giro com câmera lenta, boomerang e o nome do evento, e mostra o QR code na TV para o convidado pegar o vídeo no celular.</p>
       <div class="ctas">
         <a class="btn wa js-wa" data-msg="hero" href="#" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg>
           Quero o Spinner360
         </a>
         <a class="btn sec" href="#como-usar">Ver como usa</a>
@@ -221,9 +236,9 @@ footer p{font-size:14px}
   </div>
 </section>
 
-<div class="faixa" aria-label="Destaques do programa">
+<section class="faixa" aria-label="Destaques do programa">
   <div class="trilho" id="trilho"></div>
-</div>
+</section>
 
 <section class="uso" id="como-usar" aria-labelledby="t2">
   <div class="wrap">
@@ -239,7 +254,7 @@ footer p{font-size:14px}
           <p>No painel do operador, escreva o nome do evento e a rede Wi-Fi dos convidados.</p>
           <ul><li>Na aba Câmera: resolução, quadros por segundo e lente da GoPro.</li><li>Em Edição 360 e Visual: câmera lenta, boomerang, moldura e texto.</li></ul>
         </div>
-        <div class="cartao"><span class="tag"><i></i> Painel do operador</span><video src="media/config.mp4" poster="media/config.jpg" muted loop playsinline preload="none" aria-label="Vídeo da tela do painel passando pelas abas Evento, Câmera, Edição 360, Visual e Extras."></video></div>
+        <div class="cartao"><span class="tag"><i></i> Painel do operador</span><figure><video src="media/config.mp4" poster="media/config.jpg" muted loop playsinline preload="none"></video><figcaption class="sr">Tela do painel passando pelas abas Evento, Câmera, Edição 360, Visual e Extras.</figcaption></figure></div>
       </li>
       <li class="passo surge">
         <span class="n" aria-hidden="true">2</span>
@@ -248,7 +263,7 @@ footer p{font-size:14px}
           <p>Pelo botão, pela tecla Espaço ou pelo controle remoto. O painel mostra cada etapa: espera, gravação, download da GoPro e edição.</p>
           <ul><li>Também dá para gravar pelo seu celular, numa página com PIN.</li></ul>
         </div>
-        <div class="cartao"><span class="tag"><i></i> Gravando</span><video src="media/gravar.mp4" poster="media/gravar.jpg" muted loop playsinline preload="none" aria-label="Vídeo do painel durante um giro: o octógono mostra REC e o status passa por gravação, download e edição."></video></div>
+        <div class="cartao"><span class="tag"><i></i> Gravando</span><figure><video src="media/gravar.mp4" poster="media/gravar.jpg" muted loop playsinline preload="none"></video><figcaption class="sr">Painel durante um giro: o octógono mostra REC e o status passa por gravação, download e edição.</figcaption></figure></div>
       </li>
       <li class="passo surge">
         <span class="n" aria-hidden="true">3</span>
@@ -257,7 +272,7 @@ footer p{font-size:14px}
           <p>Em pé, no formato dos Stories e Reels, com entrada lenta, meio rápido, saída lenta e boomerang. O nome do evento entra animado.</p>
           <ul><li>Você pode trocar a moldura, o texto, o filtro de cor e a música.</li></ul>
         </div>
-        <div class="cartao alto"><span class="tag"><i></i> Resultado</span><video src="media/edicao.mp4" poster="media/edicao.jpg" muted loop playsinline preload="none" aria-label="Vídeo vertical editado pelo programa: a câmera gira em volta de uma pessoa de braços para cima, com câmera lenta, boomerang e o texto Evento 360 VIP."></video></div>
+        <div class="cartao alto"><span class="tag"><i></i> Resultado</span><figure><video src="media/edicao.mp4" poster="media/edicao.jpg" muted loop playsinline preload="none"></video><figcaption class="sr">Vídeo vertical editado pelo programa: a câmera gira em volta de uma convidada que acena e dança, com câmera lenta, boomerang e o texto Evento 360 VIP.</figcaption></figure></div>
       </li>
       <li class="passo surge">
         <span class="n" aria-hidden="true">4</span>
@@ -266,7 +281,7 @@ footer p{font-size:14px}
           <p>Enquanto edita, a TV avisa que o vídeo está quase pronto. Depois, mostra o vídeo e três QR codes: Wi-Fi, Seu vídeo e Galeria.</p>
           <ul><li>O QR da rede deixa o convidado entrar no Wi-Fi sem digitar a senha.</li></ul>
         </div>
-        <div class="cartao"><span class="tag"><i></i> Tela da TV</span><video src="media/tv.mp4" poster="media/tv.jpg" muted loop playsinline preload="none" aria-label="Vídeo da tela da TV mostrando o aviso de vídeo quase pronto e depois o vídeo com os QR codes de Wi-Fi, Seu vídeo e Galeria."></video></div>
+        <div class="cartao"><span class="tag"><i></i> Tela da TV</span><figure><video src="media/tv.mp4" poster="media/tv.jpg" muted loop playsinline preload="none"></video><figcaption class="sr">Tela da TV com o aviso de vídeo quase pronto e depois o vídeo com os QR codes de Wi-Fi, Seu vídeo e Galeria.</figcaption></figure></div>
       </li>
       <li class="passo surge">
         <span class="n" aria-hidden="true">5</span>
@@ -275,7 +290,7 @@ footer p{font-size:14px}
           <p>O vídeo abre no navegador, sem aplicativo, com os botões Compartilhar e Baixar. A galeria reúne todos os giros da festa.</p>
           <ul><li>A galeria roda no próprio notebook, pela rede do evento.</li></ul>
         </div>
-        <div class="cartao alto"><span class="tag"><i></i> Celular</span><video src="media/celular.mp4" poster="media/celular.jpg" muted loop playsinline preload="none" aria-label="Vídeo da galeria do evento num celular: a lista de giros, e depois a página de um vídeo com Compartilhar e Baixar vídeo."></video></div>
+        <div class="cartao alto"><span class="tag"><i></i> Celular</span><figure><video src="media/celular.mp4" poster="media/celular.jpg" muted loop playsinline preload="none"></video><figcaption class="sr">Galeria do evento num celular: a lista de giros e depois a página de um vídeo com Compartilhar e Baixar vídeo.</figcaption></figure></div>
       </li>
     </ol>
     <p class="nota surge">Telas gravadas do Spinner360 Studio Pro 2.9. A pessoa e a festa dos vídeos são uma cena 3D de exemplo, editada pelo próprio programa.</p>
@@ -347,10 +362,12 @@ footer p{font-size:14px}
   </div>
 </footer>
 
+<aside aria-label="Contato rápido">
 <a class="btn wa flut js-wa" data-msg="flutuante" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg>
   <span>WhatsApp</span>
 </a>
+</aside>
 
 <script>
 {
@@ -364,11 +381,28 @@ const MSG = {
   flutuante:'Olá! Vi a página do Spinner360 Studio Pro.'
 };
 for (const a of document.querySelectorAll('.js-wa')) {
+  if (!a.querySelector('.sr')) a.insertAdjacentHTML('beforeend', '<span class="sr"> (abre o WhatsApp)</span>');
   a.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(MSG[a.dataset.msg] || MSG.topo);
 }
 document.getElementById('numtxt').textContent = '+' + WHATS.replace(/^(\d{2})(\d{2})(\d{5})(\d{4})$/, '$1 $2 $3-$4');
 
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const raizEl = document.documentElement;
+const parado = () => raizEl.classList.contains('parado');
+
+/* ===== botão de pausar todas as animações ===== */
+{
+  const bt = document.getElementById('pausa');
+  const aplicar = v => {
+    raizEl.classList.toggle('parado', v); bt.setAttribute('aria-pressed', String(v));
+    bt.title = v ? 'Retomar animações' : 'Pausar animações'; bt.querySelector('.sr').textContent = bt.title;
+    if (v) document.querySelectorAll('video').forEach(x => x.pause());
+    try { localStorage.setItem('s360-parado', v ? '1' : ''); } catch (e) {}
+  };
+  let salvo = false; try { salvo = localStorage.getItem('s360-parado') === '1'; } catch (e) {}
+  if (salvo) aplicar(true);
+  bt.addEventListener('click', () => aplicar(!parado()));
+}
 
 /* ===== textos repetidos ===== */
 const DESTAQUES = ['Câmera lenta automática','Boomerang','QR code na TV','Galeria no celular','Controle pelo celular com PIN','Fila que não perde giro','Avisos de disco e cartão','Exportar evento','Moldura e texto animado','Painel em português'];
@@ -403,7 +437,7 @@ document.getElementById('grade').innerHTML = FUNCS.map(([t, d]) => `<div class="
   if (!calmo) {
     const vo = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
-      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+      if (e.isIntersecting && !parado()) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
     }), {threshold:.35});
     vids.forEach(v => vo.observe(v));
   } else vids.forEach(v => { v.controls = true; });
@@ -411,6 +445,20 @@ document.getElementById('grade').innerHTML = FUNCS.map(([t, d]) => `<div class="
     c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg'); c.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 6 + 'deg'); });
     c.addEventListener('pointerleave', () => { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
   }
+}
+
+/* ===== menu marca a seção visível; foco vai para a seção escolhida ===== */
+{
+  const links = [...document.querySelectorAll('header nav a.l')];
+  const alvos = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  }), {rootMargin: '-45% 0px -50% 0px'});
+  alvos.forEach(t => so.observe(t));
+  links.forEach(a => a.addEventListener('click', () => {
+    const t = document.getElementById(a.getAttribute('href').slice(1));
+    if (t) { t.setAttribute('tabindex', '-1'); setTimeout(() => t.focus({preventScroll: true}), 450); }
+  }));
 }
 
 /* ===== barra de leitura e linha dos passos ===== */
@@ -452,7 +500,7 @@ document.getElementById('grade').innerHTML = FUNCS.map(([t, d]) => `<div class="
   if (calmo) pinta(9000);
   else {
     let ultimo = 0;
-    const loop = t => { if (rodando && t - ultimo > 33) { ultimo = t; pinta(t); } requestAnimationFrame(loop); };
+    const loop = t => { if (rodando && !parado() && t - ultimo > 33) { ultimo = t; pinta(t); } requestAnimationFrame(loop); };
     document.addEventListener('visibilitychange', () => { rodando = !document.hidden; });
     requestAnimationFrame(loop);
   }
@@ -566,7 +614,7 @@ function cena3d() {
   new IntersectionObserver(es => { visivel = es[0].isIntersecting; }, {threshold:.05}).observe(stage);
   const loop = agora => {
     const dt = Math.min(.05, Math.max(0, (agora - ultimo) / 1000)); ultimo = agora;
-    if (visivel && !document.hidden) { seg += dt; desenha(seg, dt); }
+    if (visivel && !document.hidden && !parado()) { seg += dt; desenha(seg, dt); }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
