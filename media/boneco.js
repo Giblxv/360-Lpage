@@ -102,15 +102,16 @@ window.criarBoneco = function (T) {
     for (const c in atual) r[c] = atual[c] + (alvo[c] - atual[c]) * k;
     return r;
   }
-  let saiaAng = 0, ultimo = 0;
-  function animar(t) {
+  let saiaAng = 0, ultimo = 0, olhar = 0;
+  function animar(t, alvoOlhar) {
     const p = pose(t), dt = Math.min(.05, Math.max(0, t - ultimo)); ultimo = t;
     const resp = sin(t * 2.4) * .006;
     quadril.position.y = .86 + p.y;
     quadril.rotation.set(0, p.ry, p.lz * .5);
     coluna.rotation.set(p.lx, -p.ry * .35, -p.lz * 1.1);
     tronco.scale.set(1 + resp, 1 + resp * .6, .7 + resp);
-    cabeca.rotation.set(p.hx, p.hy, p.hz);
+    if (alvoOlhar !== undefined) olhar += (Math.max(-.7, Math.min(.7, alvoOlhar)) - olhar) * .08;
+    cabeca.rotation.set(p.hx, p.hy + olhar, p.hz);
     bE.ombro.rotation.set(p.sLx, 0, p.sLz); bE.cotovelo.rotation.set(p.eL, 0, -p.eLz); bE.pulso.rotation.set(p.wL, 0, 0);
     bD.ombro.rotation.set(p.sRx, 0, p.sRz); bD.cotovelo.rotation.set(p.eR, 0, p.eRz); bD.pulso.rotation.set(p.wR, 0, 0);
     // pernas: dobra do joelho compensada na coxa e no tornozelo para os pés ficarem no chão

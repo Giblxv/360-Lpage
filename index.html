@@ -42,6 +42,7 @@
 --arco:linear-gradient(90deg,#FF2BD6,#8B5CFF,#2EE6D6,#B9F23A,#FFD43B,#FF2BD6)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(max-width:860px){html{scroll-padding-top:132px}}
 body{margin:0;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0 0 .45em;font-weight:800;letter-spacing:-.012em}
 h1{font-size:clamp(36px,5.6vw,64px)}
@@ -103,13 +104,16 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15.5px}
 .hero small{display:block;margin-top:18px;color:var(--soft);font-size:15px}
 .stage{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;justify-self:center}
 .stage::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(139,92,255,.35),transparent 65%);filter:blur(10px)}
-#cena{position:relative;width:100%;height:100%;display:block;touch-action:pan-y}
+#cena{position:relative;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s}
+#cena.pronta{opacity:1}
+#cena:active{cursor:grabbing}
 .stage .fallback{position:absolute;inset:0;display:none}
 .stage.semwebgl .fallback{display:block}
 .hud{position:absolute;left:7%;right:7%;bottom:3%;background:rgba(20,10,32,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:14px;color:var(--soft)}
 .hud .row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;color:var(--ink)}
 .rec{display:inline-flex;align-items:center;gap:8px;font-weight:600}
-.rec i{width:10px;height:10px;border-radius:50%;background:#FF3B5C;display:inline-block;box-shadow:0 0 10px #FF3B5C}
+.rec i{width:10px;height:10px;border-radius:50%;background:#FF3B5C;display:inline-block;box-shadow:0 0 10px #FF3B5C;transition:background .3s,box-shadow .3s}
+.hud.pausa-giro .rec i{background:var(--lime);box-shadow:0 0 10px var(--lime)}
 .ramp{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:4px}
 .ramp span{height:7px;border-radius:4px;background:rgba(255,255,255,.14);transition:background .25s}
 .ramp span.on{background:var(--lime);box-shadow:0 0 12px rgba(198,242,78,.6)}
@@ -261,12 +265,12 @@ footer p{font-size:14px}
       <canvas id="cena" role="img" aria-label="Animação 3D: uma convidada de óculos de festa dançando em cima de uma plataforma giratória octogonal com luz neon, e um braço que gira em volta dela levando uma câmera, devagar no começo, rápido no meio e devagar no fim."></canvas>
       <svg class="fallback" viewBox="0 0 400 400" role="img" aria-label="Ilustração de uma plataforma giratória com uma pessoa em cima e uma câmera presa num braço em volta.">
         <polygon points="120,280 160,262 240,262 280,280 240,298 160,298" fill="#22123A" stroke="#2EE6D6" stroke-width="4"/>
-        <rect x="182" y="150" width="36" height="120" rx="16" fill="#FF4FD8"/><circle cx="200" cy="130" r="20" fill="#F2D6C9"/>
+        <path d="M186 150h28l6 60h-40z" fill="#FF4FD8"/><path d="M180 205h40l16 50h-72z" fill="#8B5CFF"/><rect x="188" y="252" width="9" height="30" rx="4" fill="#C88A68"/><rect x="203" y="252" width="9" height="30" rx="4" fill="#C88A68"/><path d="M186 156l-26-40M214 156l26-40" stroke="#C88A68" stroke-width="9" stroke-linecap="round"/><circle cx="200" cy="130" r="18" fill="#C88A68"/><path d="M182 126a18 18 0 0 1 36 0z" fill="#22130E"/><rect x="186" y="128" width="28" height="7" rx="3" fill="#2EE6D6"/>
         <line x1="200" y1="285" x2="330" y2="262" stroke="#F5EEFA" stroke-width="6"/><line x1="330" y1="262" x2="330" y2="160" stroke="#F5EEFA" stroke-width="6"/>
         <rect x="312" y="140" width="36" height="28" rx="5" fill="#111"/><circle cx="322" cy="154" r="6" fill="#2EE6D6"/>
       </svg>
       <div class="hud" aria-hidden="true">
-        <div class="row"><span class="rec"><i></i> Gravando giro</span><span id="tempo">00:00</span></div>
+        <div class="row"><span class="rec"><i></i> <span id="estado">Gravando giro</span></span><span id="tempo">00:00</span></div>
         <div class="ramp"><span id="r0"></span><span id="r1"></span><span id="r2"></span></div>
         <div class="ramp-l"><span>Entrada lenta</span><span>Meio rápido</span><span>Saída lenta</span></div>
       </div>
@@ -561,6 +565,7 @@ document.getElementById('grade').innerHTML = FUNCS.map(([t, d]) => `<div class="
 const stage = document.getElementById('stage');
 const tempoEl = document.getElementById('tempo');
 const rampEls = [0, 1, 2].map(i => document.getElementById('r' + i));
+const estadoEl = document.getElementById('estado'), hudEl = document.querySelector('.hud');
 function cena3d() {
   if (!window.THREE) { stage.classList.add('semwebgl'); return; }
   const T = THREE, canvas = document.getElementById('cena');
@@ -611,6 +616,13 @@ function cena3d() {
   const vidro = new T.Mesh(new T.CircleGeometry(.085, 24), mat(0x2ee6d6, {emissive:0x1aa89c, emissiveIntensity:.9})); vidro.rotation.y = -Math.PI / 2; vidro.position.set(-.265, .06, .1); camGrp.add(vidro);
   const recLuz = new T.Mesh(new T.SphereGeometry(.045, 10, 8), mat(0xff3b5c, {emissive:0xff3b5c, emissiveIntensity:2})); recLuz.position.set(-.1, .25, -.2); camGrp.add(recLuz);
   camGrp.rotation.z = -.18;
+  [barra, haste, caixa].forEach(m => { m.castShadow = true; });
+  const rastro = new T.Mesh(new T.TorusGeometry(2.9, .02, 6, 64, 1.6), new T.MeshBasicMaterial({color: 0xc6f24e, transparent: true, opacity: .55}));
+  rastro.rotation.x = Math.PI / 2; rastro.position.y = 2.6; scene.add(rastro);
+  const tx = document.createElement('canvas'); tx.width = tx.height = 128;
+  { const g = tx.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(139,92,255,.55)'); rg.addColorStop(.55, 'rgba(255,43,214,.18)'); rg.addColorStop(1, 'rgba(139,92,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); }
+  const brilho = new T.Mesh(new T.CircleGeometry(3.6, 48), new T.MeshBasicMaterial({map: new T.CanvasTexture(tx), transparent: true, depthWrite: false}));
+  brilho.rotation.x = -Math.PI / 2; brilho.position.y = .005; scene.add(brilho);
 
   // confete
   const nConf = pequeno ? 40 : 120, conf = [];
@@ -631,41 +643,59 @@ function cena3d() {
   // giro com rampa: 8 s por giro (lento, rápido, lento), 1,5 s de pausa
   const GIRO = 8, PAUSA = 1.5;
   const anguloEm = t => { const u = t / GIRO; const e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; return e * Math.PI * 2; };
-  let olharX = 0, olharY = 0;
+  let olharX = 0, olharY = 0, giroCam = 0, alvoGiro = 0, arrastando = null;
+  canvas.addEventListener('pointerdown', e => { arrastando = {x: e.clientX, g: alvoGiro}; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (arrastando) alvoGiro = arrastando.g + (e.clientX - arrastando.x) * .012; });
+  const soltar = () => { arrastando = null; };
+  canvas.addEventListener('pointerup', soltar); canvas.addEventListener('pointercancel', soltar);
   stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); olharX = (e.clientX - r.left) / r.width - .5; olharY = (e.clientY - r.top) / r.height - .5; });
   stage.addEventListener('pointerleave', () => { olharX = olharY = 0; });
 
   function desenha(seg, dt) {
     const ciclo = seg % (GIRO + PAUSA), t = Math.min(ciclo, GIRO);
     braco.rotation.y = -anguloEm(t);
+    rastro.rotation.z = braco.rotation.y; rastro.material.opacity = ciclo < GIRO ? .55 : 0;
+    vidro.material.emissiveIntensity = ciclo < GIRO ? .9 + Math.abs(Math.sin(seg * 8)) * .8 : .5;
     recLuz.visible = ciclo < GIRO && Math.floor(seg * 2) % 2 === 0;
-    if (boneco) boneco.animar(seg);
-    leds.forEach((m, i) => { m.material.emissiveIntensity = 1 + Math.sin(seg * 4 + i) * .5; });
+    if (boneco) { const f = braco.rotation.y, ang = Math.atan2(Math.cos(f), -Math.sin(f)); boneco.animar(seg, Math.abs(ang) < 1.7 ? ang * .6 : 0); }
+    const corrida = (seg * 6) % 8;
+    leds.forEach((m, i) => { const d = Math.min(Math.abs(i - corrida), 8 - Math.abs(i - corrida)); m.material.emissiveIntensity = .7 + Math.max(0, 1.6 - d * .8); });
+    pinkL.intensity = 1.5 + Math.abs(Math.sin(seg * Math.PI * 1.9)) * .7;
     for (const m of conf) {
       const d = m.userData; d.a += dt * d.v * .3; d.y -= dt * d.v * 1.2; if (d.y < .2) d.y = 4.8;
-      m.position.set(Math.cos(d.a) * d.r, d.y, Math.sin(d.a) * d.r);
-      m.rotation.set(seg * d.v * 4 + d.s, seg * d.v * 3, 0);
+      const bal = Math.sin(seg * 2 + d.s) * .15;
+      m.position.set(Math.cos(d.a) * d.r + bal, d.y, Math.sin(d.a) * d.r);
+      m.rotation.set(seg * d.v * 4 + d.s, seg * d.v * 3, Math.sin(seg * 3 + d.s) * .6);
     }
-    cam.position.x += (olharX * 2.2 - cam.position.x) * .05;
+    if (!arrastando) alvoGiro *= .985;
+    giroCam += (alvoGiro - giroCam) * .12;
+    const ox = olharX * 2.2;
+    cam.position.x += (Math.sin(giroCam) * CAM.z + ox * Math.cos(giroCam) - cam.position.x) * .1;
+    cam.position.z += (Math.cos(giroCam) * CAM.z - ox * Math.sin(giroCam) - cam.position.z) * .1;
     cam.position.y += ((CAM.y - olharY * 1.4) - cam.position.y) * .05;
     cam.lookAt(0, 1.45, 0);
     renderer.render(scene, cam);
     const u = t / GIRO, fase = ciclo >= GIRO ? -1 : (u < .3 ? 0 : u < .7 ? 1 : 2);
     rampEls.forEach((el, i) => el.classList.toggle('on', i === fase));
     tempoEl.textContent = '00:0' + Math.min(9, Math.floor(t));
+    const pausa = ciclo >= GIRO; hudEl.classList.toggle('pausa-giro', pausa);
+    const txt = pausa ? 'Próximo giro' : 'Gravando giro'; if (estadoEl.textContent !== txt) estadoEl.textContent = txt;
   }
 
-  if (calmo) {
+  const economia = navigator.connection && navigator.connection.saveData;
+  requestAnimationFrame(() => canvas.classList.add('pronta'));
+  if (calmo || economia) {
     braco.rotation.y = -.9; recLuz.visible = true; if (boneco) boneco.animar(8); renderer.render(scene, cam);
     rampEls[1].classList.add('on'); tempoEl.textContent = '00:04';
     new ResizeObserver(() => { tamanho(); renderer.render(scene, cam); }).observe(stage);
     return;
   }
-  let visivel = true, ultimo = performance.now(), seg = 0, quadro = 0;
+  let visivel = true, ultimo = performance.now(), seg = 0, quadro = 0, lentos = 0;
   new IntersectionObserver(es => { visivel = es[0].isIntersecting; }, {threshold:.05}).observe(stage);
   const loop = agora => {
     const dt = Math.min(.05, Math.max(0, (agora - ultimo) / 1000)); ultimo = agora;
     quadro++;
+    if (quadro < 400) { lentos += dt > .045 ? 1 : 0; if (quadro === 120 && lentos > 60) { renderer.setPixelRatio(1); renderer.shadowMap.enabled = false; scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); } }
     if (visivel && !document.hidden && !parado()) { seg += dt; if (!pequeno || quadro % 2 === 0) desenha(seg, dt); }
     requestAnimationFrame(loop);
   };
