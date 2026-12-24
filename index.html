@@ -205,7 +205,7 @@ footer p{font-size:14px}
       <small>Tem versão de teste por 3 dias. Peça pelo WhatsApp.</small>
     </div>
     <div class="stage" id="stage">
-      <canvas id="cena" role="img" aria-label="Animação 3D: uma pessoa em cima de uma plataforma giratória octogonal com luz neon, e um braço que gira em volta dela levando uma câmera, devagar no começo, rápido no meio e devagar no fim."></canvas>
+      <canvas id="cena" role="img" aria-label="Animação 3D: uma convidada de óculos de festa dançando em cima de uma plataforma giratória octogonal com luz neon, e um braço que gira em volta dela levando uma câmera, devagar no começo, rápido no meio e devagar no fim."></canvas>
       <svg class="fallback" viewBox="0 0 400 400" role="img" aria-label="Ilustração de uma plataforma giratória com uma pessoa em cima e uma câmera presa num braço em volta.">
         <polygon points="120,280 160,262 240,262 280,280 240,298 160,298" fill="#22123A" stroke="#2EE6D6" stroke-width="4"/>
         <rect x="182" y="150" width="36" height="120" rx="16" fill="#FF4FD8"/><circle cx="200" cy="130" r="20" fill="#F2D6C9"/>
@@ -470,20 +470,22 @@ function cena3d() {
   catch (err) { stage.classList.add('semwebgl'); return; }
   const pequeno = innerWidth < 700;
   renderer.setPixelRatio(Math.min(devicePixelRatio, pequeno ? 1.5 : 2));
+  if (!pequeno) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; }
   const scene = new T.Scene();
   const cam = new T.PerspectiveCamera(34, 1, .1, 100);
-  const CAM = {y:4.4, z:11.2};
-  cam.position.set(0, CAM.y, CAM.z); cam.lookAt(0, 1.3, 0);
+  const CAM = {y:4.6, z:11.2};
+  cam.position.set(0, CAM.y, CAM.z); cam.lookAt(0, 1.45, 0);
 
   scene.add(new T.HemisphereLight(0xffd6f5, 0x220833, .85));
-  const key = new T.DirectionalLight(0xffffff, .85); key.position.set(4, 8, 6); scene.add(key);
+  const key = new T.DirectionalLight(0xffffff, .9); key.position.set(3, 9, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, {left:-3, right:3, top:3.5, bottom:-3, near:1, far:20}); key.shadow.bias = -.0015; scene.add(key);
+  const contra = new T.DirectionalLight(0x2ee6d6, .7); contra.position.set(-3, 3, -5); scene.add(contra);
   const pinkL = new T.PointLight(0xff2bd6, 1.8, 14); pinkL.position.set(-4, 2.5, 2); scene.add(pinkL);
   const cyanL = new T.PointLight(0x2ee6d6, 1.4, 14); cyanL.position.set(4, 2, -1); scene.add(cyanL);
   const mat = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({color:c, roughness:.5, metalness:.15}, o));
 
   // plataforma octogonal, como no logotipo
   const base = new T.Mesh(new T.CylinderGeometry(2.0, 2.12, .3, 8), mat(0x22123a)); base.position.y = .15; base.rotation.y = Math.PI / 8; scene.add(base);
-  const topo = new T.Mesh(new T.CylinderGeometry(1.88, 1.88, .04, 8), mat(0x3a1b5c, {roughness:.3, metalness:.4})); topo.position.y = .32; topo.rotation.y = Math.PI / 8; scene.add(topo);
+  const topo = new T.Mesh(new T.CylinderGeometry(1.88, 1.88, .04, 8), mat(0x3a1b5c, {roughness:.3, metalness:.4})); topo.position.y = .32; topo.rotation.y = Math.PI / 8; topo.receiveShadow = true; scene.add(topo);
   const cores = [0xff2bd6, 0x8b5cff, 0x2ee6d6, 0xb9f23a, 0xffd43b];
   const leds = [];
   for (let i = 0; i < 8; i++) {
@@ -494,24 +496,17 @@ function cena3d() {
     scene.add(m); leds.push(m);
   }
 
-  // convidado
-  const P = new T.Group(), pele = mat(0xf2d6c9), roupa = mat(0xff2bd6, {roughness:.6}), calca = mat(0x1e1b3a);
-  const tronco = new T.Mesh(new T.CylinderGeometry(.34, .28, .9, 20), roupa); tronco.position.y = 1.55; P.add(tronco);
-  const quadril = new T.Mesh(new T.CylinderGeometry(.29, .32, .3, 20), calca); quadril.position.y = 1.02; P.add(quadril);
-  for (const x of [-.14, .14]) { const p = new T.Mesh(new T.CylinderGeometry(.11, .1, .95, 12), calca); p.position.set(x, .48, 0); P.add(p); }
-  const cab = new T.Mesh(new T.SphereGeometry(.24, 24, 18), pele); cab.position.y = 2.22; P.add(cab);
-  const cabelo = new T.Mesh(new T.SphereGeometry(.255, 24, 18, 0, Math.PI * 2, 0, Math.PI * .55), mat(0x2a1a12)); cabelo.position.y = 2.24; P.add(cabelo);
-  const bE = new T.Group(), bD = new T.Group();
-  for (const [g, x] of [[bE, -.38], [bD, .38]]) { const b = new T.Mesh(new T.CylinderGeometry(.075, .065, .8, 10), roupa); b.position.y = .4; g.add(b); const m = new T.Mesh(new T.SphereGeometry(.085, 10, 8), pele); m.position.y = .82; g.add(m); g.position.set(x, 1.93, 0); P.add(g); }
-  P.position.y = .33; scene.add(P);
+  // convidado: boneco articulado (media/boneco.js)
+  const boneco = window.criarBoneco ? criarBoneco(T) : null;
+  if (boneco) { boneco.grupo.position.y = .33; boneco.grupo.scale.setScalar(1.4); scene.add(boneco.grupo); }
 
   // braço giratório com a GoPro
   const braco = new T.Group(); scene.add(braco);
   const metal = mat(0xe9e3f2, {metalness:.7, roughness:.3});
   const eixo = new T.Mesh(new T.CylinderGeometry(.15, .15, .45, 20), metal); eixo.position.y = .12; braco.add(eixo);
   const barra = new T.Mesh(new T.BoxGeometry(2.95, .12, .16), metal); barra.position.set(1.47, .06, 0); braco.add(barra);
-  const haste = new T.Mesh(new T.CylinderGeometry(.06, .06, 2.2, 14), metal); haste.position.set(2.9, 1.15, 0); braco.add(haste);
-  const camGrp = new T.Group(); camGrp.position.set(2.8, 2.2, 0); braco.add(camGrp);
+  const haste = new T.Mesh(new T.CylinderGeometry(.06, .06, 2.6, 14), metal); haste.position.set(2.9, 1.35, 0); braco.add(haste);
+  const camGrp = new T.Group(); camGrp.position.set(2.8, 2.6, 0); braco.add(camGrp);
   const caixa = new T.Mesh(new T.BoxGeometry(.3, .44, .58), mat(0x111111, {roughness:.4})); camGrp.add(caixa);
   const lente = new T.Mesh(new T.CylinderGeometry(.12, .14, .14, 24), mat(0x0a0a0a, {metalness:.8, roughness:.2})); lente.rotation.z = Math.PI / 2; lente.position.set(-.19, .06, .1); camGrp.add(lente);
   const vidro = new T.Mesh(new T.CircleGeometry(.085, 24), mat(0x2ee6d6, {emissive:0x1aa89c, emissiveIntensity:.9})); vidro.rotation.y = -Math.PI / 2; vidro.position.set(-.265, .06, .1); camGrp.add(vidro);
@@ -545,8 +540,7 @@ function cena3d() {
     const ciclo = seg % (GIRO + PAUSA), t = Math.min(ciclo, GIRO);
     braco.rotation.y = -anguloEm(t);
     recLuz.visible = ciclo < GIRO && Math.floor(seg * 2) % 2 === 0;
-    bE.rotation.z = .55 + Math.sin(seg * 4) * .25; bD.rotation.z = -.55 - Math.sin(seg * 4 + 1) * .25;
-    P.rotation.y = Math.sin(seg * .6) * .15;
+    if (boneco) boneco.animar(seg);
     leds.forEach((m, i) => { m.material.emissiveIntensity = 1 + Math.sin(seg * 4 + i) * .5; });
     for (const m of conf) {
       const d = m.userData; d.a += dt * d.v * .3; d.y -= dt * d.v * 1.2; if (d.y < .2) d.y = 4.8;
@@ -555,7 +549,7 @@ function cena3d() {
     }
     cam.position.x += (olharX * 2.2 - cam.position.x) * .05;
     cam.position.y += ((CAM.y - olharY * 1.4) - cam.position.y) * .05;
-    cam.lookAt(0, 1.3, 0);
+    cam.lookAt(0, 1.45, 0);
     renderer.render(scene, cam);
     const u = t / GIRO, fase = ciclo >= GIRO ? -1 : (u < .3 ? 0 : u < .7 ? 1 : 2);
     rampEls.forEach((el, i) => el.classList.toggle('on', i === fase));
@@ -563,7 +557,7 @@ function cena3d() {
   }
 
   if (calmo) {
-    braco.rotation.y = -.9; recLuz.visible = true; renderer.render(scene, cam);
+    braco.rotation.y = -.9; recLuz.visible = true; if (boneco) boneco.animar(8); renderer.render(scene, cam);
     rampEls[1].classList.add('on'); tempoEl.textContent = '00:04';
     new ResizeObserver(() => { tamanho(); renderer.render(scene, cam); }).observe(stage);
     return;
@@ -571,7 +565,7 @@ function cena3d() {
   let visivel = true, ultimo = performance.now(), seg = 0;
   new IntersectionObserver(es => { visivel = es[0].isIntersecting; }, {threshold:.05}).observe(stage);
   const loop = agora => {
-    const dt = Math.min(.05, (agora - ultimo) / 1000); ultimo = agora;
+    const dt = Math.min(.05, Math.max(0, (agora - ultimo) / 1000)); ultimo = agora;
     if (visivel && !document.hidden) { seg += dt; desenha(seg, dt); }
     requestAnimationFrame(loop);
   };
@@ -581,6 +575,7 @@ window.iniciarCena = cena3d;
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="document.getElementById('stage').classList.add('semwebgl')"></script>
+<script src="media/boneco.js"></script>
 <script>window.iniciarCena && window.iniciarCena();</script>
 </body>
 </html>
