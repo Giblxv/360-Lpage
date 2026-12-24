@@ -42,7 +42,7 @@
 --arco:linear-gradient(90deg,#FF2BD6,#8B5CFF,#2EE6D6,#B9F23A,#FFD43B,#FF2BD6)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0 0 .45em;font-weight:800;letter-spacing:-.012em}
 h1{font-size:clamp(36px,5.6vw,64px)}
 h2{font-size:clamp(28px,3.8vw,46px)}
@@ -74,6 +74,7 @@ header nav a.l[aria-current=true]{color:var(--ink);text-decoration:underline;tex
 .wa:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(37,211,102,.18),0 14px 34px -10px rgba(37,211,102,.9)}
 .sec{color:var(--ink);border:1.5px solid var(--line);background:rgba(26,14,41,.6);backdrop-filter:blur(6px)}
 .sec:hover{border-color:var(--lime);transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
 
 /* topo */
 header{position:sticky;top:0;z-index:20;background:rgba(13,6,20,.72);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(58,35,82,.7)}
@@ -85,7 +86,11 @@ header nav{display:flex;gap:24px;align-items:center}
 header nav a.l{text-decoration:none;font-weight:400;color:var(--soft);font-size:16px}
 header nav a.l:hover{color:var(--ink)}
 header .btn{min-height:44px;padding:8px 18px;font-size:15.5px}
+.curto{display:none}
 @media(max-width:860px){header nav a.l{display:none}}
+@media(max-width:480px){header .longo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}header .curto{display:inline}}
+.secoes{display:none}
+@media(max-width:860px){.secoes{display:flex;gap:8px;overflow-x:auto;padding:0 clamp(16px,4vw,40px) 10px;scrollbar-width:none}.secoes::-webkit-scrollbar{display:none}.secoes a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(26,14,41,.7);text-decoration:none;font-size:15px;color:var(--soft)}.secoes a[aria-current=true]{color:var(--ink);border-color:var(--lime)}}
 .progresso{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--arco);transform-origin:0 50%;transform:scaleX(0)}
 
 /* abertura */
@@ -110,12 +115,16 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15.5px}
 .ramp span.on{background:var(--lime);box-shadow:0 0 12px rgba(198,242,78,.6)}
 .ramp-l{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:4px;margin-top:4px;font-size:12.5px}
 @media(max-width:880px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:18px}.stage{max-width:520px;order:-1}}
+@media(max-width:600px){.stage{aspect-ratio:auto}#cena{aspect-ratio:1/1;height:auto}.hud{position:relative;left:auto;right:auto;bottom:auto;margin-top:-6px}}
+@media(orientation:landscape) and (max-height:500px){.stage{max-height:70vh;max-width:70vh}}
+@media(max-width:600px){.cartao.alto{max-width:min(300px,86%)}}
 
 /* faixa que corre */
 .faixa{border-block:1px solid var(--line);background:rgba(20,10,32,.7);overflow:hidden;padding:16px 0}
 .trilho{display:flex;gap:44px;width:max-content;will-change:transform;animation:desliza 38s linear infinite}
 .faixa:hover .trilho,.faixa:focus-within .trilho{animation-play-state:paused}
 .trilho span{display:inline-flex;align-items:center;gap:12px;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:19px;white-space:nowrap;color:var(--ink)}
+@media(max-width:600px){.trilho{gap:28px}.trilho span{font-size:16px}summary{font-size:17px;padding-block:16px}}
 .trilho span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--arco);background-size:400% 100%;transform:rotate(22.5deg)}
 
 /* como usar */
@@ -186,7 +195,8 @@ footer summary::after{top:6px}
 footer p{font-size:14px}
 
 /* botão flutuante */
-.flut{position:fixed;right:16px;bottom:16px;z-index:30}
+.flut{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;transition:opacity .3s,transform .3s}
+.flut.oculto{opacity:0;transform:translateY(20px);pointer-events:none;visibility:hidden}
 @media(max-width:600px){.flut span{display:none}.flut{padding:12px;width:58px;height:58px;justify-content:center}}
 
 /* entrada ao rolar */
@@ -220,9 +230,12 @@ footer p{font-size:14px}
       <a class="l" href="#precisa">O que precisa</a>
       <a class="l" href="#duvidas">Dúvidas</a>
       <button class="pausa" id="pausa" type="button" aria-pressed="false" title="Pausar animações"><span class="sr">Pausar animações</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
-      <a class="btn wa js-wa" data-msg="topo" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn wa js-wa" data-msg="topo" href="#" target="_blank" rel="noopener"><span class="longo">Falar no WhatsApp</span><span class="curto" aria-hidden="true">WhatsApp</span></a>
     </nav>
   </div>
+  <nav class="secoes" aria-label="Seções da página">
+    <a href="#como-usar">Como usar</a><a href="#funcoes">Funções</a><a href="#precisa">O que precisa</a><a href="#duvidas">Dúvidas</a>
+  </nav>
   <div class="progresso" id="progresso" aria-hidden="true"></div>
 </header>
 
@@ -279,7 +292,7 @@ footer p{font-size:14px}
           <p>No painel do operador, escreva o nome do evento e a rede Wi-Fi dos convidados.</p>
           <ul><li>Na aba Câmera: resolução, quadros por segundo e lente da GoPro.</li><li>Em Edição 360 e Visual: câmera lenta, boomerang, moldura e texto.</li></ul>
         </div>
-        <div class="cartao"><span class="tag"><i></i> Painel do operador</span><figure><video src="media/config.mp4" poster="media/config.webp" width="960" height="540" muted loop playsinline preload="none"></video><figcaption class="sr">Tela do painel passando pelas abas Evento, Câmera, Edição 360, Visual e Extras.</figcaption></figure></div>
+        <div class="cartao"><span class="tag"><i></i> Painel do operador</span><figure><video src="media/config.mp4" poster="media/config.webp" width="960" height="540" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none"></video><figcaption class="sr">Tela do painel passando pelas abas Evento, Câmera, Edição 360, Visual e Extras.</figcaption></figure></div>
       </li>
       <li class="passo surge">
         <span class="n" aria-hidden="true">2</span>
@@ -288,7 +301,7 @@ footer p{font-size:14px}
           <p>Pelo botão, pela tecla Espaço ou pelo controle remoto. O painel mostra cada etapa: espera, gravação, download da GoPro e edição.</p>
           <ul><li>Também dá para gravar pelo seu celular, numa página com PIN.</li></ul>
         </div>
-        <div class="cartao"><span class="tag"><i></i> Gravando</span><figure><video src="media/gravar.mp4" poster="media/gravar.webp" width="960" height="540" muted loop playsinline preload="none"></video><figcaption class="sr">Painel durante um giro: o octógono mostra REC e o status passa por gravação, download e edição.</figcaption></figure></div>
+        <div class="cartao"><span class="tag"><i></i> Gravando</span><figure><video src="media/gravar.mp4" poster="media/gravar.webp" width="960" height="540" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none"></video><figcaption class="sr">Painel durante um giro: o octógono mostra REC e o status passa por gravação, download e edição.</figcaption></figure></div>
       </li>
       <li class="passo surge">
         <span class="n" aria-hidden="true">3</span>
@@ -297,7 +310,7 @@ footer p{font-size:14px}
           <p>Em pé, no formato dos Stories e Reels, com entrada lenta, meio rápido, saída lenta e boomerang. O nome do evento entra animado.</p>
           <ul><li>Você pode trocar a moldura, o texto, o filtro de cor e a música.</li></ul>
         </div>
-        <div class="cartao alto"><span class="tag"><i></i> Resultado</span><figure><video src="media/edicao.mp4" poster="media/edicao.webp" width="540" height="960" muted loop playsinline preload="none"></video><figcaption class="sr">Vídeo vertical editado pelo programa: a câmera gira em volta de uma convidada que acena e dança, com câmera lenta, boomerang e o texto Evento 360 VIP.</figcaption></figure></div>
+        <div class="cartao alto"><span class="tag"><i></i> Resultado</span><figure><video src="media/edicao.mp4" poster="media/edicao.webp" width="540" height="960" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none"></video><figcaption class="sr">Vídeo vertical editado pelo programa: a câmera gira em volta de uma convidada que acena e dança, com câmera lenta, boomerang e o texto Evento 360 VIP.</figcaption></figure></div>
       </li>
       <li class="passo surge">
         <span class="n" aria-hidden="true">4</span>
@@ -306,7 +319,7 @@ footer p{font-size:14px}
           <p>Enquanto edita, a TV avisa que o vídeo está quase pronto. Depois, mostra o vídeo e três QR codes: Wi-Fi, Seu vídeo e Galeria.</p>
           <ul><li>O QR da rede deixa o convidado entrar no Wi-Fi sem digitar a senha.</li></ul>
         </div>
-        <div class="cartao"><span class="tag"><i></i> Tela da TV</span><figure><video src="media/tv.mp4" poster="media/tv.webp" width="960" height="540" muted loop playsinline preload="none"></video><figcaption class="sr">Tela da TV com o aviso de vídeo quase pronto e depois o vídeo com os QR codes de Wi-Fi, Seu vídeo e Galeria.</figcaption></figure></div>
+        <div class="cartao"><span class="tag"><i></i> Tela da TV</span><figure><video src="media/tv.mp4" poster="media/tv.webp" width="960" height="540" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none"></video><figcaption class="sr">Tela da TV com o aviso de vídeo quase pronto e depois o vídeo com os QR codes de Wi-Fi, Seu vídeo e Galeria.</figcaption></figure></div>
       </li>
       <li class="passo surge">
         <span class="n" aria-hidden="true">5</span>
@@ -315,7 +328,7 @@ footer p{font-size:14px}
           <p>O vídeo abre no navegador, sem aplicativo, com os botões Compartilhar e Baixar. A galeria reúne todos os giros da festa.</p>
           <ul><li>A galeria roda no próprio notebook, pela rede do evento.</li></ul>
         </div>
-        <div class="cartao alto"><span class="tag"><i></i> Celular</span><figure><video src="media/celular.mp4" poster="media/celular.webp" width="390" height="780" muted loop playsinline preload="none"></video><figcaption class="sr">Galeria do evento num celular: a lista de giros e depois a página de um vídeo com Compartilhar e Baixar vídeo.</figcaption></figure></div>
+        <div class="cartao alto"><span class="tag"><i></i> Celular</span><figure><video src="media/celular.mp4" poster="media/celular.webp" width="390" height="780" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none"></video><figcaption class="sr">Galeria do evento num celular: a lista de giros e depois a página de um vídeo com Compartilhar e Baixar vídeo.</figcaption></figure></div>
       </li>
     </ol>
     <p class="nota surge">Telas gravadas do Spinner360 Studio Pro 2.9. A pessoa e a festa dos vídeos são uma cena 3D de exemplo, editada pelo próprio programa.</p>
@@ -388,7 +401,7 @@ footer p{font-size:14px}
 </footer>
 
 <aside aria-label="Contato rápido">
-<a class="btn wa flut js-wa" data-msg="flutuante" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+<a class="btn wa flut js-wa oculto" data-msg="flutuante" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg>
   <span>WhatsApp</span>
 </a>
@@ -476,7 +489,7 @@ document.getElementById('grade').innerHTML = FUNCS.map(([t, d]) => `<div class="
 
 /* ===== menu marca a seção visível; foco vai para a seção escolhida ===== */
 {
-  const links = [...document.querySelectorAll('header nav a.l')];
+  const links = [...document.querySelectorAll('header nav a.l, .secoes a')];
   const alvos = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
   const so = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
@@ -486,6 +499,15 @@ document.getElementById('grade').innerHTML = FUNCS.map(([t, d]) => `<div class="
     const t = document.getElementById(a.getAttribute('href').slice(1));
     if (t) { t.setAttribute('tabindex', '-1'); setTimeout(() => t.focus({preventScroll: true}), 450); }
   }));
+}
+
+/* ===== botão flutuante: aparece depois da abertura e some perto do fim ===== */
+{
+  const flut = document.querySelector('.flut'), hero = document.querySelector('.hero'), fim = document.querySelector('.fim');
+  const vis = {hero: true, fim: false};
+  const atual = () => flut.classList.toggle('oculto', vis.hero || vis.fim);
+  new IntersectionObserver(es => es.forEach(e => { vis[e.target === hero ? 'hero' : 'fim'] = e.isIntersecting; atual(); }), {threshold: .15}).observe(hero);
+  new IntersectionObserver(es => es.forEach(e => { vis.fim = e.isIntersecting; atual(); }), {threshold: .15}).observe(fim);
 }
 
 /* ===== barra de leitura e linha dos passos ===== */
@@ -591,7 +613,7 @@ function cena3d() {
   camGrp.rotation.z = -.18;
 
   // confete
-  const nConf = pequeno ? 60 : 120, conf = [];
+  const nConf = pequeno ? 40 : 120, conf = [];
   const geoC = new T.PlaneGeometry(.09, .16);
   for (let i = 0; i < nConf; i++) {
     const m = new T.Mesh(geoC, new T.MeshBasicMaterial({color:cores[i % 5], side:T.DoubleSide}));
