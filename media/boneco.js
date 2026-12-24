@@ -10,8 +10,7 @@ window.criarBoneco = function (T) {
     oculos: fis(0x0b0b10, {metalness: .6, roughness: .15, clearcoat: 1}),
     lente: fis(0x2ee6d6, {metalness: .9, roughness: .1, emissive: 0x0e5f59, emissiveIntensity: .6}),
     tenis: fis(0xf5eefa, {roughness: .4}),
-    sola: fis(0xc6f24e, {roughness: .5}),
-    bastao: new T.MeshStandardMaterial({color: 0xc6f24e, emissive: 0xc6f24e, emissiveIntensity: 1.1})
+    sola: fis(0xc6f24e, {roughness: .5})
   };
   // cápsula que desce a partir da articulação (y = 0 é o centro da junta)
   function capsula(r1, r2, L, mat, seg = 18) {
@@ -57,8 +56,6 @@ window.criarBoneco = function (T) {
     return {ombro, cotovelo, pulso};
   }
   const bE = braco(-1), bD = braco(1);
-  const bastao = capsula(.018, .018, .26, M.bastao, 10); bastao.position.set(0, .05, .0); bastao.rotation.x = -Math.PI / 2; bastao.position.z = .02; bD.pulso.add(bastao);
-  const luzBastao = new T.PointLight(0xc6f24e, .8, 1.6); bD.pulso.add(luzBastao); luzBastao.position.set(0, -.04, .12);
   // pernas
   function perna(lado) {
     const anca = junta(quadril, lado * .085, -.04);
@@ -121,7 +118,6 @@ window.criarBoneco = function (T) {
     saiaAng += (p.ry - saiaAng) * Math.min(1, dt * 6);
     giroSaia.rotation.set(sin(t * 7.6) * .04 * Math.abs(p.lz * 8), saiaAng - p.ry, -p.lz * .6);
     coque.position.y = .24 + Math.abs(batida(t)) * .006;
-    luzBastao.intensity = .6 + Math.abs(batida(t)) * .5;
   }
   raiz.scale.setScalar(1.15);
   return {grupo: raiz, animar, ciclo: CICLO};
