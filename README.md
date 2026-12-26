@@ -8,7 +8,7 @@ Página de vendas do Spinner360 Studio Pro, com cena 3D (three.js), fundo animad
 - `media/`: vídeos e capas dos cartões, logo, ícones, imagem de compartilhamento, QR code do WhatsApp, contato (`spinner360.vcf`), a convidada 3D (`boneco.js`), o three.js r128 e as letras Inter e Inter Tight (`fontes/`), com as licenças.
 - `404.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest` e `llms.txt` (resumo do programa para buscadores de IA).
 
-A página não carrega nada de outros sites: letras, 3D e vídeos vêm do próprio endereço.
+Letras, 3D e vídeos vêm do próprio endereço. A única coisa de fora é o pixel do TikTok (`DCO4SAJC77U8PGS38VT0`), no `<head>` das três páginas, que só carrega depois que a pessoa toca em Aceitar (`media/aviso.js`). Se trocar o pixel, troque nas três páginas.
 
 ## Antes de divulgar
 
