@@ -46,4 +46,12 @@
   const mudar = document.getElementById('mudar-pixel');
   if (mudar) mudar.addEventListener('click', () => abrir(true));
   if (!ler()) abrir(false);
+
+  /* Toque em botão de WhatsApp: evento padrão Contact, só com o pixel aceito. Vai só o nome do botão, nunca a mensagem. */
+  const NOMES = {topo: 'Topo ou rodapé', hero: 'Quero o Spinner360', demo: 'Pedir a demo', preco: 'Quanto custa', camera: 'Outra câmera', cabine: 'Lista da cabine', fim: 'Dúvidas', flutuante: 'Botão flutuante'};
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+    if (!a || !window.pixelLigado || ler() !== 'sim') return;
+    try { window.ttq.track('Contact', {content_name: NOMES[a.dataset.msg] || 'WhatsApp', content_category: 'WhatsApp'}); } catch (err) {}
+  }, true);
 })();
