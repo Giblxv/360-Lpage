@@ -12,7 +12,7 @@
 
 ## Requisitos
 
-Notebook ou PC com Windows de 64 bits, câmera GoPro (feito e testado com a HERO7 Black), plataforma giratória (o motor continua no controle dela; se a base aceitar comando pela rede, o programa manda ligar e parar), TV ou monitor, um roteador Wi-Fi para os convidados e uma segunda conexão de rede no notebook (cabo ou adaptador Wi-Fi USB), porque o Wi-Fi do notebook fica ligado na GoPro.
+Notebook ou PC com Windows de 64 bits, câmera GoPro (feito e testado com a HERO7 Black), plataforma giratória (o motor continua no controle dela; se a base aceitar comando pela rede, o programa manda ligar e parar), TV ou monitor, um roteador Wi-Fi para os convidados e uma segunda conexão de rede no notebook (cabo ou adaptador Wi-Fi USB), porque o Wi-Fi do notebook fica ligado na GoPro. Se houver placa de vídeo NVIDIA, Intel ou AMD, a edição usa a placa; sem ela, usa o processador.
 
 ## Compra e teste
 
@@ -21,4 +21,5 @@ Há uma versão de demonstração de 3 dias, com a marca "DEMO" nos vídeos. O i
 Responsável: Gabriel Araújo Da Silva, São Paulo, SP.
 
 Página: https://giblxv.github.io/360-Lpage/
+Guia de montagem (ligações, as duas redes do notebook, teste em casa, lista do dia da festa, problemas comuns): https://giblxv.github.io/360-Lpage/guia.html
 Termos de uso e reembolso: https://giblxv.github.io/360-Lpage/termos.html (licença para 1 computador, atualizações grátis, 7 dias para desistir da compra, devolução em até 7 dias úteis)

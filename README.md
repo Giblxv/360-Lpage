@@ -5,7 +5,8 @@ Página de vendas do Spinner360 Studio Pro, com cena 3D (three.js), fundo animad
 ## Arquivos
 
 - `index.html`: a página inteira (HTML, CSS e JavaScript, sem etapa de build).
-- `media/pixel.js`: tudo do pixel do TikTok (código, ID, aviso de cookies e eventos), usado pelas três páginas.
+- `guia.html`: como ligar a cabine (desenho em `media/ligacao.svg`), teste em casa, lista do dia da festa e problemas comuns.
+- `media/pixel.js`: tudo do pixel do TikTok (código, ID, aviso de cookies e eventos), usado pelas quatro páginas.
 - `media/`: vídeos e capas dos cartões, logo, ícones, imagem de compartilhamento, QR code do WhatsApp, contato (`spinner360.vcf`), a convidada 3D (`boneco.js`), o three.js r128 e as letras Inter e Inter Tight (`fontes/`), com as licenças.
 - `404.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest` e `llms.txt` (resumo do programa para buscadores de IA).
 
@@ -14,7 +15,7 @@ Letras, 3D e vídeos vêm do próprio endereço. A única coisa de fora é o pix
 ## Antes de divulgar
 
 - Rodapé com o responsável (Gabriel Araújo Da Silva, São Paulo, SP). Termos de uso e política de reembolso em `termos.html` (aprovados em 24/12/2026).
-- O número e a mensagem de cada botão do WhatsApp ficam no próprio link, no HTML; o JavaScript lê de lá. Se mudar o número, procure e troque `5511953336229` e `95333-6229` em `index.html`, `termos.html`, `llms.txt` e `media/spinner360.vcf`, e gere de novo o `media/qr-whatsapp.svg`.
+- O número e a mensagem de cada botão do WhatsApp ficam no próprio link, no HTML; o JavaScript lê de lá. Se mudar o número, procure e troque `5511953336229` e `95333-6229` em `index.html`, `guia.html`, `termos.html`, `llms.txt` e `media/spinner360.vcf`, e gere de novo o `media/qr-whatsapp.svg`.
 - O endereço usado na busca e no compartilhamento é `https://giblxv.github.io/360-Lpage/`. Se publicar em outro endereço, troque em `index.html` (canonical e og), `sitemap.xml`, `robots.txt`, `llms.txt` e `404.html` (o `<base>`).
 
 ## Publicar no GitHub Pages
