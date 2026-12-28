@@ -15,7 +15,7 @@ Letras, 3D e vídeos vêm do próprio endereço. A única coisa de fora é o pix
 
 - Rodapé com o responsável (Gabriel Araújo Da Silva, São Paulo, SP). Termos de uso e política de reembolso em `termos.html` (aprovados em 24/12/2026).
 - O número e a mensagem de cada botão do WhatsApp ficam no próprio link, no HTML; o JavaScript lê de lá. Se mudar o número, procure e troque `5511953336229` e `95333-6229` em `index.html`, `termos.html`, `llms.txt` e `media/spinner360.vcf`, e gere de novo o `media/qr-whatsapp.svg`.
-- O endereço usado na busca e no compartilhamento é `https://giblxv.github.io/360-Lpage/`. Se publicar em outro endereço, troque em `index.html` (canonical e og), `sitemap.xml` e `robots.txt`.
+- O endereço usado na busca e no compartilhamento é `https://giblxv.github.io/360-Lpage/`. Se publicar em outro endereço, troque em `index.html` (canonical e og), `sitemap.xml`, `robots.txt`, `llms.txt` e `404.html` (o `<base>`).
 
 ## Publicar no GitHub Pages
 
@@ -23,4 +23,4 @@ Settings > Pages > Deploy from a branch > `main` / raiz. O arquivo `.nojekyll` j
 
 ## Testes
 
-A página passou por 15 rodadas de 15 melhorias. Cada rodada foi testada 5 vezes seguidas, num Chromium automático, sem nenhuma falha no fim de cada rodada: erros no console, HTML válido, acessibilidade (axe), celular de 320 a 1440 px, vídeos, cena 3D, WhatsApp, QR code, funcionamento sem JavaScript, rede lenta, privacidade (nenhum pedido a outros sites) e o resto. O histórico de cada rodada está nos commits "Rodada N de 15".
+Os testes de cada ciclo de melhorias (endereços, uso, celular antigo, peso e acessibilidade) rodam em Node com jsdom e axe, fora deste repositório. Antes disso, a página passou por 15 rodadas de 15 melhorias. Cada rodada foi testada 5 vezes seguidas, num Chromium automático, sem nenhuma falha no fim de cada rodada: erros no console, HTML válido, acessibilidade (axe), celular de 320 a 1440 px, vídeos, cena 3D, WhatsApp, QR code, funcionamento sem JavaScript, rede lenta, privacidade (nenhum pedido a outros sites) e o resto. O histórico de cada rodada está nos commits "Rodada N de 15".
