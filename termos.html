@@ -78,5 +78,16 @@ p{color:var(--soft);margin:0 0 12px;text-wrap:pretty}
 <p>Recomendamos usar a versão de demonstração de 3 dias para conferir se o programa funciona com o seu equipamento antes de comprar.</p>
 <p class="fim-t"><a class="volta" href="./">Voltar para a página do Spinner360</a> <a class="volta" href="#topo-t">Voltar ao topo</a></p>
 </main>
+<script>
+/* quem veio de um anúncio e passou por aqui continua com a origem na mensagem e na volta para a página */
+{
+  const nomes = {tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', google: 'Google', youtube: 'YouTube'}, q = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(nomes, q)) for (const a of document.querySelectorAll('a[href]')) {
+    const h = a.getAttribute('href');
+    if (h.startsWith('https://wa.me/')) { const u = new URL(h); a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(u.searchParams.get('text') + ' Vim pelo ' + nomes[q] + '.'); }
+    else if (h.startsWith('./')) a.href = h.replace(/(#|$)/, '?utm_source=' + q + '$1');
+  }
+}
+</script>
 </body>
 </html>

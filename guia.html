@@ -67,7 +67,14 @@ li{margin-bottom:.5em}
 <a class="volta" href="./">Voltar para a página do Spinner360</a>
 <h1>Como ligar a cabine 360 e não ter susto na festa</h1>
 <p>Este guia mostra como a GoPro, o notebook, a TV e o Wi-Fi dos convidados se ligam quando a cabine usa o Spinner360 Studio Pro. No fim há uma lista para marcar no dia do evento.</p>
-<nav class="indice" aria-label="Partes deste guia"><a href="#ligacoes">As ligações</a><a href="#redes">As duas redes</a><a href="#camera">A câmera</a><a href="#em-casa">Teste em casa</a><a href="#no-dia">Lista do dia</a><a href="#problemas">Se algo travar</a></nav>
+<nav class="indice" aria-label="Partes deste guia"><a href="#instalar">Instalar</a><a href="#ligacoes">As ligações</a><a href="#redes">As duas redes</a><a href="#camera">A câmera</a><a href="#em-casa">Teste em casa</a><a href="#no-dia">Lista do dia</a><a href="#problemas">Se algo travar</a></nav>
+
+<h2 id="instalar">Instalar o programa</h2>
+<ol>
+<li>Abra o instalador no notebook da cabine, com Windows de 64 bits. Ele já traz tudo o que o programa usa para editar.</li>
+<li>Se aparecer o aviso azul do Windows, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>. Ele aparece porque o instalador ainda não tem assinatura digital.</li>
+<li>Ao abrir, o programa mostra um tutorial em 8 etapas. Ele também fica no botão <strong>Tutorial</strong>, no topo do painel.</li>
+</ol>
 
 <h2 id="ligacoes">As ligações</h2>
 <p>O vídeo sai da câmera, passa pelo notebook e chega ao celular do convidado sem depender de internet.</p>
@@ -122,6 +129,9 @@ li{margin-bottom:.5em}
 <p>Falta espaço no disco ou no cartão da câmera. Exporte o evento, apague o que já foi entregue ou troque o cartão.</p>
 <h3>O programa fechou no meio</h3>
 <p>Abra de novo. Os giros que já estavam na fila voltam a ser editados.</p>
+<h3>Nada disso resolveu</h3>
+<p>Já usa o programa? Conte o que aconteceu e em que passo.</p>
+<div class="acoes"><a class="wa" data-botao="Ajuda (guia)" href="https://wa.me/5511953336229?text=Ol%C3%A1%21%20J%C3%A1%20uso%20o%20Spinner360%20Studio%20Pro%20e%20preciso%20de%20ajuda%3A%20" rel="noopener noreferrer">Pedir ajuda no WhatsApp</a></div>
 
 <div class="chama">
 <h2>Ainda não tem o programa?</h2>
@@ -142,6 +152,15 @@ li{margin-bottom:.5em}
   document.getElementById('recomecar').addEventListener('click', () => { caixas.forEach(c => { c.checked = false; }); conta(); guarda(); });
   document.getElementById('imprimir').addEventListener('click', () => window.print());
   conta();
+}
+/* quem veio de um anúncio e passou por aqui continua com a origem na mensagem e na volta para a página */
+{
+  const nomes = {tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', google: 'Google', youtube: 'YouTube'}, q = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(nomes, q)) for (const a of document.querySelectorAll('a[href]')) {
+    const h = a.getAttribute('href');
+    if (h.startsWith('https://wa.me/')) { const u = new URL(h); a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(u.searchParams.get('text') + ' Vim pelo ' + nomes[q] + '.'); }
+    else if (h.startsWith('./')) a.href = h.replace(/(#|$)/, '?utm_source=' + q + '$1');
+  }
 }
 </script>
 </body>
