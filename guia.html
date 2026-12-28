@@ -52,9 +52,11 @@ li{margin-bottom:.5em}
 .marcar input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--lime);cursor:pointer}
 .marcar input:checked+span{color:var(--ink)}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.acoes button,.wa{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 1rem Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.acoes button,.acoes .baixar,.wa{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 1rem Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
 [hidden]{display:none!important}
-.acoes button{background:transparent;border:1.5px solid var(--soft);color:var(--ink)}
+.acoes button,.acoes .baixar{background:transparent;border:1.5px solid var(--soft);color:var(--ink)}
+.legenda{font-size:.9375rem;margin-top:8px}
+@media (forced-colors:active){.wa,.acoes button,.acoes .baixar,.chama{border:2px solid}}
 .wa{background:var(--wa);color:var(--waink);border:0;font-weight:700}
 #placar{font-weight:600;color:var(--lime);margin:0;min-height:1.65em}
 .chama{margin-top:56px;padding:24px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
@@ -68,7 +70,7 @@ li{margin-bottom:.5em}
 <a class="volta" href="./">Voltar para a página do Spinner360</a>
 <h1>Como ligar a cabine 360 e não ter susto na festa</h1>
 <p>Este guia mostra como a GoPro, o notebook, a TV e o Wi-Fi dos convidados se ligam quando a cabine usa o Spinner360 Studio Pro. No fim há uma lista para marcar no dia do evento.</p>
-<nav class="indice" aria-label="Partes deste guia"><a href="#instalar">Instalar</a><a href="#ligacoes">As ligações</a><a href="#redes">As duas redes</a><a href="#painel">O que escrever no painel</a><a href="#camera">A câmera</a><a href="#em-casa">Teste em casa</a><a href="#no-dia">Lista do dia</a><a href="#problemas">Se algo travar</a></nav>
+<nav class="indice" aria-label="Partes deste guia"><a href="#instalar">Instalar</a><a href="#ligacoes">As ligações</a><a href="#redes">As duas redes</a><a href="#painel">O que escrever no painel</a><a href="#camera">A câmera</a><a href="#moldura">Moldura e texto</a><a href="#em-casa">Teste em casa</a><a href="#no-dia">Lista do dia</a><a href="#durante">Na festa e depois</a><a href="#problemas">Se algo travar</a></nav>
 
 <h2 id="instalar">Instalar o programa</h2>
 <ol>
@@ -110,6 +112,20 @@ li{margin-bottom:.5em}
 <li>Prenda a câmera e use a prévia ao vivo do painel para enquadrar com uma pessoa em cima da plataforma.</li>
 </ul>
 
+<h2 id="moldura">Moldura e texto do cliente</h2>
+<p>A moldura é uma imagem que fica por cima do vídeo, com o meio transparente. O programa estica a moldura até o tamanho do vídeo, então faça no tamanho certo:</p>
+<ul>
+<li><strong>Vertical 9:16</strong>, para Stories, Reels e TikTok: 1080 por 1920.</li>
+<li><strong>Retrato 4:5</strong>, para o Feed: 1080 por 1350.</li>
+<li><strong>Quadrado 1:1:</strong> 1080 por 1080.</li>
+<li><strong>Horizontal 16:9</strong>, para telão: 1920 por 1080.</li>
+</ul>
+<p>Salve em PNG com fundo transparente. Sem a transparência, a moldura cobre o vídeo inteiro. Para moldura animada, use MOV com transparência.</p>
+<p>Deixe o logo longe da borda de baixo e da direita, onde o Instagram e o TikTok põem os botões. O texto animado aparece mais ou menos a 70% da altura: deixe esse lugar livre.</p>
+<p>No campo do texto animado, na aba <strong>Extras</strong>, {evento} vira o nome do evento e {data} vira a data do dia.</p>
+<div class="acoes"><a class="baixar" href="media/moldura-exemplo.png" download="moldura-exemplo-1080x1920.png">Baixar uma moldura de exemplo</a></div>
+<p class="legenda">Vertical, 1080 por 1920, livre para usar e mudar nos seus eventos.</p>
+
 <h2 id="em-casa">Teste em casa, dias antes</h2>
 <ol>
 <li>Coloque a moldura, a música e o nome do evento e clique em <strong>Testar edição</strong>. O programa edita um giro de exemplo, sem a câmera.</li>
@@ -138,6 +154,21 @@ li{margin-bottom:.5em}
 </ul>
 <div class="acoes"><p id="placar" role="status"></p><button type="button" id="imprimir">Imprimir a lista</button><button type="button" id="enviar" hidden>Mandar este guia</button><button type="button" id="recomecar">Recomeçar a lista</button></div>
 
+<h2 id="durante">Na festa e depois dela</h2>
+<ul>
+<li><strong>Disparar pelo celular:</strong> com a galeria ativa, o painel mostra um endereço que termina em /controle e um PIN. Abra no seu celular, no Wi-Fi dos convidados, e grave ao lado da plataforma.</li>
+<li><strong>Controle remoto de apresentação:</strong> a tecla de avançar (PgDn) grava, com a janela do programa na frente.</li>
+<li><strong>Base que aceita comando pela rede:</strong> escreva os dois endereços na aba <strong>Extras</strong>, em <strong>Base: iniciar</strong> e <strong>Base: parar</strong>, e teste com a plataforma vazia.</li>
+<li><strong>Convidado que volta:</strong> na página da galeria ficam todos os giros da festa, do mais novo para o mais antigo.</li>
+</ul>
+<p>Quando a festa acabar:</p>
+<ol>
+<li>Espere a edição terminar. O painel mostra quantos vídeos ainda estão na fila.</li>
+<li>Clique em <strong>Exportar evento</strong> e escolha o pen drive do cliente.</li>
+<li>Abra dois ou três vídeos no próprio pen drive, para conferir.</li>
+<li>Só depois tire os vídeos do notebook e limpe o cartão da GoPro.</li>
+</ol>
+
 <h2 id="problemas">Se algo travar</h2>
 <h3>A GoPro aparece desconectada</h3>
 <p>Confira se o Wi-Fi do notebook continua na rede da câmera. O programa tenta reconectar sozinho.</p>
@@ -153,6 +184,12 @@ li{margin-bottom:.5em}
 <p>Ela começa muda de propósito. Clique em <strong>Ativar som</strong> na janela da TV. Se continuar muda, veja no Windows se o som está saindo pela TV e não pelo notebook.</p>
 <h3>As fotos da outra cabine não aparecem</h3>
 <p>Confira se <strong>Compartilhar fotos de outro sistema</strong> está marcado e salvo, e se a pasta escolhida é a mesma em que o outro programa salva. As fotos que já estavam lá antes não entram.</p>
+<h3>O texto animado não apareceu no vídeo</h3>
+<p>Veja se ele tem o sinal de %, como em "50% OFF". Na versão de hoje esse sinal faz o texto sumir. Escreva "por cento" e use <strong>Testar edição</strong> para conferir.</p>
+<h3>A tela final ficou com o fundo branco</h3>
+<p>Acontece com logo em PNG transparente. Para essa imagem, salve o logo já em cima do fundo que você quer, sem transparência.</p>
+<h3>Os botões de baixo do painel não aparecem</h3>
+<p>A tela do notebook está ampliada. No Windows, abra <strong>Configurações</strong>, <strong>Sistema</strong>, <strong>Tela</strong> e escolha uma <strong>Escala</strong> menor, como 100%.</p>
 <h3>O botão de gravar ficou apagado</h3>
 <p>Falta espaço no disco ou no cartão da câmera. Exporte o evento, apague o que já foi entregue ou troque o cartão.</p>
 <h3>O programa fechou no meio</h3>

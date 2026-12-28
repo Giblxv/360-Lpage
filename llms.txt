@@ -21,5 +21,5 @@ Há uma versão de demonstração de 3 dias, com a marca "DEMO" nos vídeos. O i
 Responsável: Gabriel Araújo Da Silva, São Paulo, SP.
 
 Página: https://giblxv.github.io/360-Lpage/
-Guia de montagem (instalação, ligações, as duas redes do notebook, IP e HTTPS no painel, câmera, teste em casa, lista do dia da festa, problemas comuns): https://giblxv.github.io/360-Lpage/guia.html
+Guia de montagem (instalação, ligações, as duas redes do notebook, IP e HTTPS no painel, câmera, tamanhos de moldura com exemplo para baixar, teste em casa, lista do dia da festa, problemas comuns): https://giblxv.github.io/360-Lpage/guia.html
 Termos de uso e reembolso: https://giblxv.github.io/360-Lpage/termos.html (licença para 1 computador, atualizações grátis, 7 dias para desistir da compra, devolução em até 7 dias úteis)
