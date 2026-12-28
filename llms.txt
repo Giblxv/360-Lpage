@@ -5,7 +5,7 @@
 ## O que o programa faz
 
 - Grava o giro pela GoPro (testado com a GoPro HERO7 Black, ligada pelo Wi-Fi da câmera), pelo botão do painel, pela tecla Espaço, por controle remoto ou por uma página no celular protegida por PIN.
-- Edita cada giro em pé, no formato dos Stories e Reels: entrada lenta, meio rápido, saída lenta, boomerang e o nome do evento animado. Moldura, texto, filtro de cor e música podem ser trocados. Também sai quadrado, 4:5 ou deitado. No modo Fotos 360, cada giro vira um álbum de 3 a 24 fotos.
+- Edita cada giro em pé, no formato dos Stories e Reels: câmera lenta, boomerang e o nome do evento animado, com a velocidade da entrada, do meio e da saída do giro à escolha (0,25x a 2x). Moldura, texto, filtro de cor e música podem ser trocados. Também sai quadrado, 4:5 ou deitado. No modo Fotos 360, cada giro vira um álbum de 3 a 24 fotos.
 - Mostra na TV o andamento, o vídeo pronto e três QR codes: Wi-Fi do evento, o vídeo do convidado e a galeria.
 - O convidado abre o vídeo no navegador, sem aplicativo e sem cadastro, para baixar e postar. A galeria roda no próprio notebook, pela rede do evento.
 - Fila salva: se o programa fechar, a edição continua de onde parou. Avisa quando o disco ou o cartão da GoPro estão acabando. Exporta o evento para uma pasta ou pen drive. Junta fotos de outra cabine na mesma galeria. Painel e tutorial em português.
