@@ -5,15 +5,16 @@ Página de vendas do Spinner360 Studio Pro, com cena 3D (three.js), fundo animad
 ## Arquivos
 
 - `index.html`: a página inteira (HTML, CSS e JavaScript, sem etapa de build).
+- `media/pixel.js`: tudo do pixel do TikTok (código, ID, aviso de cookies e eventos), usado pelas três páginas.
 - `media/`: vídeos e capas dos cartões, logo, ícones, imagem de compartilhamento, QR code do WhatsApp, contato (`spinner360.vcf`), a convidada 3D (`boneco.js`), o three.js r128 e as letras Inter e Inter Tight (`fontes/`), com as licenças.
 - `404.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest` e `llms.txt` (resumo do programa para buscadores de IA).
 
-Letras, 3D e vídeos vêm do próprio endereço. A única coisa de fora é o pixel do TikTok (`DCO4SAJC77U8PGS38VT0`), no `<head>` das três páginas, que só carrega depois que a pessoa toca em Aceitar (`media/aviso.js`). Com o pixel aceito, a página principal envia `ViewContent` (sem valor, porque o preço não está na página) e cada toque num botão de WhatsApp envia o evento `Contact` com o nome do botão. Se trocar o pixel, troque nas três páginas.
+Letras, 3D e vídeos vêm do próprio endereço. A única coisa de fora é o pixel do TikTok (`DCO4SAJC77U8PGS38VT0`), que só carrega depois que a pessoa toca em Aceitar. Com o pixel aceito, a página principal envia `ViewContent` (sem valor, porque o preço não está na página) e cada toque num botão de WhatsApp envia o evento `Contact` com o nome do botão (o `data-botao` do link). Se trocar o pixel, troque só o `PIXEL` em `media/pixel.js`.
 
 ## Antes de divulgar
 
 - Rodapé com o responsável (Gabriel Araújo Da Silva, São Paulo, SP). Termos de uso e política de reembolso em `termos.html` (aprovados em 24/12/2026).
-- O número do WhatsApp está na constante `WHATS` e nos links já prontos no HTML (`5511953336229`). Se mudar o número, troque nos dois lugares, no `media/spinner360.vcf` e gere de novo o `media/qr-whatsapp.svg`.
+- O número e a mensagem de cada botão do WhatsApp ficam no próprio link, no HTML; o JavaScript lê de lá. Se mudar o número, procure e troque `5511953336229` e `95333-6229` em `index.html`, `termos.html`, `llms.txt` e `media/spinner360.vcf`, e gere de novo o `media/qr-whatsapp.svg`.
 - O endereço usado na busca e no compartilhamento é `https://giblxv.github.io/360-Lpage/`. Se publicar em outro endereço, troque em `index.html` (canonical e og), `sitemap.xml` e `robots.txt`.
 
 ## Publicar no GitHub Pages
