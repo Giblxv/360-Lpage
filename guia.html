@@ -61,7 +61,8 @@ li{margin-bottom:.5em}
 #placar{font-weight:600;color:var(--lime);margin:0;min-height:1.65em}
 .chama{margin-top:56px;padding:24px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
 .chama h2{margin-top:0}
-@media print{:root{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#111;--soft:#222;--line:#bbb;--lime:#111}body{font-size:11pt}main{padding:0;max-width:none}.volta,.indice,.acoes,.chama,.aviso-px{display:none!important}h2{margin-top:22px;break-after:avoid}figure img{max-width:340px;-webkit-print-color-adjust:exact;print-color-adjust:exact}li,label{break-inside:avoid}.marcar label{min-height:0;padding:6px 0}}
+@media print{:root{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#111;--soft:#222;--line:#bbb;--lime:#111}body{font-size:11pt}main{padding:0;max-width:none}.volta,.indice,.acoes,.chama,.aviso-px{display:none!important}h2{margin-top:22px;break-after:avoid}figure img{max-width:340px;-webkit-print-color-adjust:exact;print-color-adjust:exact}li,label{break-inside:avoid}.marcar label{min-height:0;padding:6px 0}.so-lista main>*{display:none!important}.so-lista #no-dia,.so-lista #lista,.so-lista .so-papel{display:block!important}.so-lista #no-dia{margin-top:0}.so-papel p{margin:0;padding:14px 0 2px;border-bottom:1px solid #777}}
+.so-papel{display:none}
 </style>
 <script src="media/pixel.js" defer></script>
 </head>
@@ -160,7 +161,8 @@ li{margin-bottom:.5em}
 <li><label><input type="checkbox"><span>Um giro de teste gravado e baixado no celular.</span></label></li>
 <li><label><input type="checkbox"><span>No fim: exportar o evento para um pen drive.</span></label></li>
 </ul>
-<div class="acoes"><p id="placar" role="status"></p><button type="button" id="imprimir">Imprimir a lista</button><button type="button" id="enviar" hidden>Mandar este guia</button><button type="button" id="recomecar">Recomeçar a lista</button></div>
+<div class="so-papel"><p>Evento e endereço:</p><p>Rede e senha do Wi-Fi:</p><p>IP do notebook e PIN do controle:</p><p>Telefone de quem contratou:</p></div>
+<div class="acoes"><p id="placar" role="status"></p><button type="button" id="imprimir">Imprimir a lista</button><button type="button" id="imprimir-guia">Imprimir o guia todo</button><button type="button" id="enviar" hidden>Mandar este guia</button><button type="button" id="recomecar">Recomeçar a lista</button></div>
 
 <h2 id="durante">Na festa e depois dela</h2>
 <ul>
@@ -182,7 +184,7 @@ li{margin-bottom:.5em}
 <h2 id="problemas">Se algo travar</h2>
 <nav class="indice" aria-label="Problemas"><a href="#gopro-desconectada">GoPro desconectada</a><a href="#gopro-nao-respondeu">GoPro não respondeu</a><a href="#gopro-nao-para">GoPro não para de gravar</a><a href="#video-nao-carrega">Vídeo não carrega</a><a href="#rede-sem-internet">Rede sem internet</a><a href="#giro-novo-no-celular">Galeria não atualiza</a><a href="#conexao-nao-segura">Conexão não segura</a><a href="#festa-passada">Vídeos da festa passada</a><a href="#tv-repete">TV repete a tela</a><a href="#tv-sem-som">TV sem som</a><a href="#fotos-outra-cabine">Fotos da outra cabine</a><a href="#texto-sumiu">Texto sumiu do vídeo</a><a href="#fundo-branco">Fundo branco no final</a><a href="#botoes-de-baixo">Botões fora da tela</a><a href="#controle-nao-grava">Controle não grava</a><a href="#giro-perdido">Giro que não apareceu</a><a href="#ajuste-mudou">Ajuste mudou sozinho</a><a href="#gravar-apagado">Botão de gravar apagado</a><a href="#programa-fechou">Programa fechou</a><a href="#nada-resolveu">Nada resolveu</a></nav>
 <h3 id="gopro-desconectada">A GoPro aparece desconectada</h3>
-<p>Confira se o Wi-Fi do notebook continua na rede da câmera. O programa tenta reconectar sozinho. Em notebook de empresa, veja também se o Windows usa um proxy, em Configurações, Rede e Internet, Proxy: com ele ligado, os comandos não chegam à câmera.</p>
+<p>Confira se o Wi-Fi do notebook continua na rede da câmera. O programa tenta reconectar sozinho, mas não troca a rede do Windows. E a rede da câmera não tem internet: às vezes o Windows troca para outra rede conhecida. Se isso acontecer, volte para a rede da câmera e desmarque Conectar automaticamente na outra. Em notebook de empresa, veja também se o Windows usa um proxy, em Configurações, Rede e Internet, Proxy: com ele ligado, os comandos não chegam à câmera.</p>
 <h3 id="gopro-nao-respondeu">Erro: “A GoPro não respondeu ao comando”</h3>
 <p>Se a câmera aparece conectada, o problema não é o Wi-Fi: ela recusou um ajuste. Veja o número que vem depois de "setting":</p>
 <ul>
@@ -263,7 +265,11 @@ li{margin-bottom:.5em}
   try { const v = JSON.parse(localStorage.getItem(CH)); if (Array.isArray(v)) caixas.forEach(c => { c.checked = v.includes(nome(c)); }); } catch (e) {}
   caixas.forEach(c => c.addEventListener('change', () => { conta(); guarda(); }));
   document.getElementById('recomecar').addEventListener('click', () => { caixas.forEach(c => { c.checked = false; }); conta(); guarda(); });
-  document.getElementById('imprimir').addEventListener('click', () => window.print());
+  /* "Imprimir a lista" saía com o guia inteiro */
+  const raiz = document.documentElement, papel = so => { raiz.classList.toggle('so-lista', so); window.print(); };
+  addEventListener('afterprint', () => raiz.classList.remove('so-lista'));
+  document.getElementById('imprimir').addEventListener('click', () => papel(true));
+  document.getElementById('imprimir-guia').addEventListener('click', () => papel(false));
   conta();
 }
 /* mandar o guia para o notebook ou para quem ajuda na montagem */
