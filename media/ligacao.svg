@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="GoPro ligada ao notebook pelo Wi-Fi da câmera; TV por cabo; roteador por cabo de rede ou adaptador Wi-Fi USB; celulares no Wi-Fi do roteador">
+<rect width="720" height="600" rx="28" fill="#140A20"/>
+<g fill="none" stroke-width="6" stroke-linecap="round"><path d="M160 152v98" stroke="#FF4FD8" stroke-dasharray="2 14"/><path d="M560 152v98" stroke="#CFC1DE"/><path d="M160 366v98" stroke="#C6F24E"/><path d="M308 520h104" stroke="#2EE6D6" stroke-dasharray="2 14"/></g>
+<g fill="#22123A" stroke-width="3"><rect x="24" y="32" width="272" height="112" rx="20" stroke="#FF4FD8"/><rect x="424" y="32" width="272" height="112" rx="20" stroke="#CFC1DE"/><rect x="24" y="258" width="672" height="100" rx="20" stroke="#8B5CFF"/><rect x="24" y="472" width="272" height="100" rx="20" stroke="#C6F24E"/><rect x="424" y="472" width="272" height="100" rx="20" stroke="#2EE6D6"/></g>
+<g fill="#F5EEFA" font-size="32" font-weight="700" text-anchor="middle"><text x="160" y="99">GoPro</text><text x="560" y="99">TV ou monitor</text><text x="360" y="319">Notebook com o Spinner360</text><text x="160" y="533">Roteador</text><text x="560" y="533">Celulares</text></g>
+<g fill="#F5EEFA" font-size="25"><text x="184" y="210">Wi-Fi da câmera</text><text x="536" y="210" text-anchor="end">cabo</text><text x="184" y="408">cabo de rede ou</text><text x="184" y="440">adaptador Wi-Fi USB</text></g>
+<text x="360" y="500" fill="#F5EEFA" font-size="25" text-anchor="middle">Wi-Fi</text>
+</svg>
