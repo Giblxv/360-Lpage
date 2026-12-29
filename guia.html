@@ -107,9 +107,12 @@ li{margin-bottom:.5em}
 <ul>
 <li>O nome e a senha do Wi-Fi da HERO7 ficam nela mesma: deslize a tela para baixo e abra <strong>Preferências</strong>, <strong>Conexões</strong>, <strong>Informações da câmera</strong> (Camera Info).</li>
 <li>A HERO7 vem para desligar sozinha depois de 15 minutos parada. Em <strong>Preferências</strong>, troque o desligamento automático para <strong>Nunca</strong> e deixe a câmera no cabo de energia.</li>
+<li>Ainda em <strong>Preferências</strong>, em <strong>Geral</strong>, deixe o <strong>Formato de vídeo</strong> (Video Format) em <strong>NTSC</strong>. Em PAL a câmera não grava os 120 quadros que o programa pede, e o giro dá erro.</li>
 <li>O programa foi feito e testado com a <strong>GoPro HERO7 Black</strong>. Com outro modelo, pergunte antes.</li>
-<li>Para uma câmera lenta suave, use <strong>1080p, 120 quadros por segundo e lente Linear</strong>, na aba Câmera do programa.</li>
+<li>Para uma câmera lenta suave, use <strong>1080p, 120 quadros por segundo e lente Linear</strong>, na aba Câmera do programa. A HERO7 só tem a lente Linear em alguns modos: em 2.7K a 120 quadros ou 1080p a 240, escolha Wide.</li>
 <li>Prenda a câmera e use a prévia ao vivo do painel para enquadrar com uma pessoa em cima da plataforma.</li>
+<li>Para o vídeo vertical sair mais nítido, prenda a câmera em pé. Com ela deitada, o corte aproveita só um terço da imagem. Grave um giro: se ele sair de lado, marque <strong>Rotação de 90° (câmera deitada)</strong>, na aba Visual. Se sair de cabeça para baixo, vire a câmera para o outro lado.</li>
+<li>Ilumine bem a plataforma. No escuro a câmera enche a imagem de grão: o vídeo perde nitidez e fica bem mais pesado para o convidado baixar.</li>
 </ul>
 
 <h2 id="moldura">Moldura e texto do cliente</h2>
@@ -176,9 +179,19 @@ li{margin-bottom:.5em}
 </ol>
 
 <h2 id="problemas">Se algo travar</h2>
-<nav class="indice" aria-label="Problemas"><a href="#gopro-desconectada">GoPro desconectada</a><a href="#video-nao-carrega">Vídeo não carrega</a><a href="#rede-sem-internet">Rede sem internet</a><a href="#giro-novo-no-celular">Galeria não atualiza</a><a href="#conexao-nao-segura">Conexão não segura</a><a href="#festa-passada">Vídeos da festa passada</a><a href="#tv-repete">TV repete a tela</a><a href="#tv-sem-som">TV sem som</a><a href="#fotos-outra-cabine">Fotos da outra cabine</a><a href="#texto-sumiu">Texto sumiu do vídeo</a><a href="#fundo-branco">Fundo branco no final</a><a href="#botoes-de-baixo">Botões fora da tela</a><a href="#controle-nao-grava">Controle não grava</a><a href="#giro-perdido">Giro que não apareceu</a><a href="#ajuste-mudou">Ajuste mudou sozinho</a><a href="#gravar-apagado">Botão de gravar apagado</a><a href="#programa-fechou">Programa fechou</a><a href="#nada-resolveu">Nada resolveu</a></nav>
+<nav class="indice" aria-label="Problemas"><a href="#gopro-desconectada">GoPro desconectada</a><a href="#gopro-nao-respondeu">GoPro não respondeu</a><a href="#gopro-nao-para">GoPro não para de gravar</a><a href="#video-nao-carrega">Vídeo não carrega</a><a href="#rede-sem-internet">Rede sem internet</a><a href="#giro-novo-no-celular">Galeria não atualiza</a><a href="#conexao-nao-segura">Conexão não segura</a><a href="#festa-passada">Vídeos da festa passada</a><a href="#tv-repete">TV repete a tela</a><a href="#tv-sem-som">TV sem som</a><a href="#fotos-outra-cabine">Fotos da outra cabine</a><a href="#texto-sumiu">Texto sumiu do vídeo</a><a href="#fundo-branco">Fundo branco no final</a><a href="#botoes-de-baixo">Botões fora da tela</a><a href="#controle-nao-grava">Controle não grava</a><a href="#giro-perdido">Giro que não apareceu</a><a href="#ajuste-mudou">Ajuste mudou sozinho</a><a href="#gravar-apagado">Botão de gravar apagado</a><a href="#programa-fechou">Programa fechou</a><a href="#nada-resolveu">Nada resolveu</a></nav>
 <h3 id="gopro-desconectada">A GoPro aparece desconectada</h3>
 <p>Confira se o Wi-Fi do notebook continua na rede da câmera. O programa tenta reconectar sozinho. Em notebook de empresa, veja também se o Windows usa um proxy, em Configurações, Rede e Internet, Proxy: com ele ligado, os comandos não chegam à câmera.</p>
+<h3 id="gopro-nao-respondeu">Erro: “A GoPro não respondeu ao comando”</h3>
+<p>Se a câmera aparece conectada, o problema não é o Wi-Fi: ela recusou um ajuste. Veja o número que vem depois de "setting":</p>
+<ul>
+<li><strong>setting/3:</strong> os quadros por segundo. Na GoPro, deixe o Formato de vídeo em NTSC.</li>
+<li><strong>setting/4:</strong> a lente. Na aba <strong>Câmera</strong> do programa, volte para 1080p, 120 fps e Linear, ou escolha Wide.</li>
+</ul>
+
+<h3 id="gopro-nao-para">A GoPro continua gravando depois do giro</h3>
+<p>Acontece quando o Wi-Fi dela cai bem na hora de parar. Aperte o botão de gravar da câmera para ela parar, e só então chame o próximo. Se der, grave de novo com a mesma pessoa. O que a câmera filmou até parar está no cartão, num arquivo só.</p>
+
 <h3 id="video-nao-carrega">O QR code abre, mas o vídeo não carrega</h3>
 <p>Veja se o celular está no Wi-Fi dos convidados e se o endereço (IP) escrito no painel é o do notebook nessa rede. Se o Windows pedir acesso ao firewall, permita.</p>
 <h3 id="rede-sem-internet">O celular avisa que a rede não tem internet</h3>
