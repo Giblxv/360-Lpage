@@ -35,7 +35,7 @@ a{color:var(--ink);text-decoration-color:var(--lime);text-underline-offset:3px}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.2;text-wrap:balance}
 h1{font-size:clamp(1.875rem,5vw,2.75rem);margin:12px 0 12px}
 h2{font-size:1.625rem;margin:52px 0 10px;scroll-margin-top:16px}
-h3{font-size:1.125rem;margin:24px 0 4px}
+h3{font-size:1.125rem;margin:24px 0 4px;scroll-margin-top:16px}
 p,li{color:var(--soft);text-wrap:pretty}
 p{margin:0 0 12px}
 strong{color:var(--ink)}
@@ -173,31 +173,42 @@ li{margin-bottom:.5em}
 </ol>
 
 <h2 id="problemas">Se algo travar</h2>
-<h3>A GoPro aparece desconectada</h3>
-<p>Confira se o Wi-Fi do notebook continua na rede da câmera. O programa tenta reconectar sozinho.</p>
-<h3>O QR code abre, mas o vídeo não carrega</h3>
+<nav class="indice" aria-label="Problemas"><a href="#gopro-desconectada">GoPro desconectada</a><a href="#video-nao-carrega">Vídeo não carrega</a><a href="#conexao-nao-segura">Conexão não segura</a><a href="#festa-passada">Vídeos da festa passada</a><a href="#tv-repete">TV repete a tela</a><a href="#tv-sem-som">TV sem som</a><a href="#fotos-outra-cabine">Fotos da outra cabine</a><a href="#texto-sumiu">Texto sumiu do vídeo</a><a href="#fundo-branco">Fundo branco no final</a><a href="#botoes-de-baixo">Botões fora da tela</a><a href="#controle-nao-grava">Controle não grava</a><a href="#giro-perdido">Giro que não apareceu</a><a href="#gravar-apagado">Botão de gravar apagado</a><a href="#programa-fechou">Programa fechou</a><a href="#nada-resolveu">Nada resolveu</a></nav>
+<h3 id="gopro-desconectada">A GoPro aparece desconectada</h3>
+<p>Confira se o Wi-Fi do notebook continua na rede da câmera. O programa tenta reconectar sozinho. Em notebook de empresa, veja também se o Windows usa um proxy, em Configurações, Rede e Internet, Proxy: com ele ligado, os comandos não chegam à câmera.</p>
+<h3 id="video-nao-carrega">O QR code abre, mas o vídeo não carrega</h3>
 <p>Veja se o celular está no Wi-Fi dos convidados e se o endereço (IP) escrito no painel é o do notebook nessa rede. Se o Windows pedir acesso ao firewall, permita.</p>
-<h3>O celular diz que a conexão não é segura</h3>
+<h3 id="conexao-nao-segura">O celular diz que a conexão não é segura</h3>
 <p>É o certificado do seu notebook, e o vídeo não saiu da rede do evento. Quem já está com o aviso na tela pode seguir por <strong>Avançado</strong> no Android ou <strong>Mostrar detalhes</strong> no iPhone. Para os próximos não verem o aviso, desative a galeria, desmarque <strong>Usar HTTPS</strong>, salve e ative de novo.</p>
-<h3>A galeria mostra vídeos da festa passada</h3>
+<h3 id="festa-passada">A galeria mostra vídeos da festa passada</h3>
 <p>Os vídeos ficam no notebook até você tirar. Exporte o evento e confira a cópia. Depois clique em <strong>Pasta de vídeos</strong> e leve os antigos para outra pasta. Os álbuns de fotos saem pelo botão <strong>Excluir</strong>, um a um.</p>
-<h3>A TV repete a tela do notebook</h3>
+<h3 id="tv-repete">A TV repete a tela do notebook</h3>
 <p>Aperte a tecla Windows junto com a letra P e escolha <strong>Estender</strong>. Depois abra o modo TV de novo e aperte F11 para a tela cheia.</p>
-<h3>A TV está sem som</h3>
+<h3 id="tv-sem-som">A TV está sem som</h3>
 <p>Ela começa muda de propósito. Clique em <strong>Ativar som</strong> na janela da TV. Se continuar muda, veja no Windows se o som está saindo pela TV e não pelo notebook.</p>
-<h3>As fotos da outra cabine não aparecem</h3>
+<h3 id="fotos-outra-cabine">As fotos da outra cabine não aparecem</h3>
 <p>Confira se <strong>Compartilhar fotos de outro sistema</strong> está marcado e salvo, e se a pasta escolhida é a mesma em que o outro programa salva. As fotos que já estavam lá antes não entram. A pasta aceita JPG, PNG, WEBP e MP4: vídeo em MOV, como o do iPhone, precisa virar MP4 antes.</p>
-<h3>O texto animado não apareceu no vídeo</h3>
+<h3 id="texto-sumiu">O texto animado não apareceu no vídeo</h3>
 <p>Veja se ele tem o sinal de %, como em "50% OFF". Na versão de hoje esse sinal faz o texto sumir. Escreva "por cento" e use <strong>Testar edição</strong> para conferir.</p>
-<h3>A tela final ficou com o fundo branco</h3>
+<h3 id="fundo-branco">A tela final ficou com o fundo branco</h3>
 <p>Acontece com logo em PNG transparente. Para essa imagem, salve o logo já em cima do fundo que você quer, sem transparência.</p>
-<h3>Os botões de baixo do painel não aparecem</h3>
+<h3 id="botoes-de-baixo">Os botões de baixo do painel não aparecem</h3>
 <p>A tela do notebook está ampliada. No Windows, abra <strong>Configurações</strong>, <strong>Sistema</strong>, <strong>Tela</strong> e escolha uma <strong>Escala</strong> menor, como 100%.</p>
-<h3>O botão de gravar ficou apagado</h3>
+<h3 id="controle-nao-grava">O controle de apresentação não grava</h3>
+<p>A tecla só vale com o painel na frente. Abrir o modo TV passa o teclado para a janela da TV, e clicar na lista ou num campo prende a tecla ali. Volte ao painel e grave um giro clicando em <strong>Gravar giro 360</strong> com o mouse. Dali em diante o controle volta a funcionar.</p>
+<h3 id="giro-perdido">Um giro foi gravado, mas não apareceu na lista</h3>
+<p>Se o Wi-Fi da câmera cair na hora de baixar, o vídeo continua no cartão da GoPro. Dá para salvar assim:</p>
+<ol>
+<li>Ligue a câmera ou o cartão no notebook e copie o vídeo mais novo, que termina em .MP4.</li>
+<li>Clique em <strong>Pasta de vídeos</strong>, volte uma pasta e cole em videos_brutos. Troque o nome para z.mp4.</li>
+<li>No painel, clique em <strong>Reprocessar último bruto</strong>. O giro sai editado e entra na galeria.</li>
+<li>Tire o z.mp4 dali. Se ele ficar, o botão refaz sempre esse vídeo.</li>
+</ol>
+<h3 id="gravar-apagado">O botão de gravar ficou apagado</h3>
 <p>Falta espaço no disco ou no cartão da câmera. Exporte o evento, apague o que já foi entregue ou troque o cartão.</p>
-<h3>O programa fechou no meio</h3>
+<h3 id="programa-fechou">O programa fechou no meio</h3>
 <p>Abra de novo. Os giros que já estavam na fila voltam a ser editados.</p>
-<h3>Nada disso resolveu</h3>
+<h3 id="nada-resolveu">Nada disso resolveu</h3>
 <p>Já usa o programa? Conte o que aconteceu e em que passo. Ajuda muito mandar o arquivo <strong>spinner360.log</strong>: ele abre no botão <strong>Logs</strong>, no topo do painel.</p>
 <div class="acoes"><a class="wa" data-botao="Ajuda (guia)" href="https://wa.me/5511953336229?text=Ol%C3%A1%21%20J%C3%A1%20uso%20o%20Spinner360%20Studio%20Pro%20e%20preciso%20de%20ajuda%3A%20" rel="noopener noreferrer">Pedir ajuda no WhatsApp</a></div>
 

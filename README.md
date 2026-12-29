@@ -6,6 +6,7 @@ Página de vendas do Spinner360 Studio Pro, com cena 3D (three.js), fundo animad
 
 - `index.html`: a página inteira (HTML, CSS e JavaScript, sem etapa de build).
 - `guia.html`: como ligar a cabine (desenho em `media/ligacao.svg`), teste em casa, lista do dia da festa e problemas comuns.
+  Cada problema tem endereço próprio, para mandar direto a quem pediu ajuda: `guia.html#tv-sem-som`, `guia.html#giro-perdido`, `guia.html#gopro-desconectada` e assim por diante.
 - `media/moldura-exemplo.png`: moldura de exemplo do guia (1080 por 1920, meio transparente), desenho próprio.
 - `media/aviso-de-filmagem.pdf`: aviso A4 para imprimir e pôr perto da plataforma, desenho próprio.
 - `sw.js`: guarda uma cópia do guia no aparelho, para ele abrir sem internet. Só cuida do guia; ao trocar uma fonte ou o desenho do guia, atualize a lista no começo do arquivo.
